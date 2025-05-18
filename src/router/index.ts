@@ -1,23 +1,43 @@
+import { authGuard } from '@/guards/authGuard'
 import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '../views/HomeView.vue'
 
-const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
-  routes: [
+const adminMeta = {requiresAuth: true, role: 'admin'}
+const writerMeta = {requiresAuth: true, role: 'writer'}
+
+const routes = [
     {
       path: '/',
       name: 'home',
-      component: HomeView,
+      component: () => import('../views/HomeView.vue'),
+      meta: writerMeta
     },
     {
-      path: '/about',
-      name: 'about',
-      // route level code-splitting
-      // this generates a separate chunk (About.[hash].js) for this route
-      // which is lazy-loaded when the route is visited.
-      component: () => import('../views/AboutView.vue'),
+      path: '/admin',
+      name: 'admin',
+      component: () => import('../views/HomeView.vue'),
+      meta: adminMeta
     },
-  ],
+    {
+      path: '/login',
+      name: 'login',
+      component: () => import('../views/LoginView.vue'),
+    },
+    // Misc
+    {
+      path: '/unauthorized',
+      name: 'unauthorized',
+      component: () => import('../views/UnauthView.vue'),
+    },
+  ]
+
+const router = createRouter({
+  history: createWebHistory(import.meta.env.BASE_URL),
+  routes,
 })
+
+router.beforeEach((to) => {
+  return authGuard(to)
+})
+
 
 export default router
