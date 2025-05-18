@@ -13,8 +13,6 @@ cache:
 
 before_script:
   # enable pnpm
-  - rm -f pnpm-workspace.yaml
-  - find . -name 'pnpm-workspace.yaml'
   - corepack enable
   - corepack prepare pnpm@latest-8 --activate
   - pnpm config set store-dir .pnpm-store
