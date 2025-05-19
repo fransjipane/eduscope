@@ -6,3 +6,5 @@ export type User = {
   email?: string,
   role?: "writer" | "admin",
 }
+
+export const emailRegex = /^\S+@\S+\.\S+$/

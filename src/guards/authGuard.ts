@@ -1,17 +1,22 @@
 // authGuard.ts
-import { useAuthStore } from '@/stores/authStore'
+import type { User } from '@/types'
+import { useQueryCache } from '@pinia/colada'
 import type { RouteLocation } from 'vue-router'
 
-export function authGuard(to: RouteLocation) {
-  const auth = useAuthStore()
+export async function authGuard(to: RouteLocation) {
+  const queryCache = useQueryCache()
+  const user = queryCache.getQueryData(['user']) as User
+  const isAuthenticated = !!user
 
-  // Zorg dat je infinite redirect voorkomt (zoals naar login zelf)
-  if (!auth.isAuthenticated && to.name !== 'login') {
+  if (to.meta.requiresAuth && !isAuthenticated) {
     return { name: 'login' }
   }
 
-  // Role checks
-  if (to.meta.role === 'admin' && !auth.isAdmin) {
+  if (to.name === 'login' && isAuthenticated) {
+    return { name: 'home' }
+  }
+
+  if (to.meta.role === 'admin' && user?.role !== to.meta.role) {
     return { name: 'unauthorized' }
   }
 

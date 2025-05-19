@@ -1,3 +1,4 @@
+import { useAuth } from '@/composables/auth'
 import { authGuard } from '@/guards/authGuard'
 import { createRouter, createWebHistory } from 'vue-router'
 
@@ -22,7 +23,6 @@ const routes = [
       name: 'login',
       component: () => import('../views/LoginView.vue'),
     },
-    // Misc
     {
       path: '/unauthorized',
       name: 'unauthorized',
@@ -35,7 +35,14 @@ const router = createRouter({
   routes,
 })
 
-router.beforeEach((to) => {
+router.beforeEach(async (to) => {
+  const { refresh, hasFetchedSession } = useAuth()
+
+  if (!hasFetchedSession.value) {
+    hasFetchedSession.value = true
+    await refresh()
+  }
+
   return authGuard(to)
 })
 
