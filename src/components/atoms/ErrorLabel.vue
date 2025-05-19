@@ -4,8 +4,8 @@
 
 <style lang="scss" scoped>
   span {
-    display: inline-block;
     color: red;
+    font-weight: 400;
   }
 </style>
 

@@ -50,7 +50,7 @@ const tryLogin = () => {
 
 <template>
   <form @submit.prevent="tryLogin" novalidate>
-  <h2>Aanmelden</h2>
+  <h1>Aanmelden</h1>
   <ErrorLabel v-if="serverError">{{ serverError }}</ErrorLabel>
   <FormField id="email"
              v-model="email"
@@ -65,5 +65,48 @@ const tryLogin = () => {
              label="Wachtwoord"
              :error="passwordError"></FormField>
   <button type="submit">Aanmelden</button>
+  <div class="register">
+    <p>Nog geen account? <a href="#">Registreer hier</a></p>
+  </div>
 </form>
 </template>
+
+<style lang="scss" scoped>
+  form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 30rem;
+    min-height: 20rem;
+    width: 100%;
+    padding: 1.2rem;
+    margin: auto 0;
+    box-shadow: 0px 10px 15px 0px rgba(0,0,0,0.35);
+    border-radius: 10px;
+
+    .register {
+      margin-top: 2rem;
+      text-align: center;
+    }
+
+    h1 {
+      width: 75%;
+      text-align: center;
+      border-bottom: 2px solid var(--color-primary);
+      font-size: 1.75rem;
+      padding-bottom: .75rem;
+      margin-bottom: 2rem;
+      font-weight: 600;
+    }
+
+    button {
+      width: 100%;
+    }
+  }
+
+  @media (min-width: 30rem) {
+    form {
+      padding: 3rem;
+    }
+  }
+</style>
