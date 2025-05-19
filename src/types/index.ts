@@ -7,4 +7,9 @@ export type User = {
   role?: "writer" | "admin",
 }
 
+export interface ServerError {
+  status: number,
+  message: string,
+}
+
 export const emailRegex = /^\S+@\S+\.\S+$/
