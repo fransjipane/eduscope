@@ -2,16 +2,10 @@
   <span role="alert"><slot></slot></span>
 </template>
 
-<style lang="scss">
+<style lang="scss" scoped>
   span {
-    display: block;
+    display: inline-block;
     color: red;
-  }
-
-  @media (min-width: 30rem) {
-    span {
-      display: inline-block;
-    }
   }
 </style>
 

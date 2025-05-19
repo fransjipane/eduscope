@@ -7,9 +7,9 @@ export const useLogout = () => {
 
   return useMutation({
   mutation: () => logout(),
-  async onSettled() {
-    await queryCache.setQueryData(['user'], null)
-    await queryCache.invalidateQueries({ key: ['user']})
+   onSettled() {
+    queryCache.setQueryData(['user'], null)
+    queryCache.invalidateQueries({ key: ['user']})
   }
 })}
 
