@@ -38,4 +38,4 @@ plesk:
     - mkdir -p ~/.ssh
     - chmod 700 ~/.ssh
     - pnpm build
-    - scp -o StrictHostKeyChecking=no -r dist/* $SSH_USERNAME@cloudplesk.ikdoeict.be:$PLESK_DIRECTORY
+    - scp -o StrictHostKeyChecking=no -r dist/ $SSH_USERNAME@cloudplesk.ikdoeict.be:$PLESK_DIRECTORY
