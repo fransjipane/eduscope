@@ -7,7 +7,7 @@ export const useLogin = () => {
   return useMutation({
     mutation: (payload: { email: string; password: string }) => login(payload),
     async onSettled() {
-    await queryCache.invalidateQueries({ key: ['user'], exact: true })
+    await queryCache.invalidateQueries({ key: ['user']})
   }
   })
 }
