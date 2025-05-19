@@ -6,9 +6,8 @@ import { ref } from 'vue'
 export const useAuth = function() {
   const hasFetchedSession = ref(false)
   const {query} = useUser()
-  const { mutate: login, error: loginError, status: loginStatus } = useLogin()
+  const { mutate: login, serverError: loginServerError, error: loginError, status: loginStatus } = useLogin()
   const { mutate: logout, error: logoutError, status: logoutStatus } = useLogout()
 
-  return { ...query, hasFetchedSession, login, loginError, loginStatus, logout, logoutError, logoutStatus }
-
+  return { ...query, hasFetchedSession, login, loginError, loginServerError, loginStatus, logout, logoutError, logoutStatus }
 }
