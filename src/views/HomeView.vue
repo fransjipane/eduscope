@@ -15,13 +15,9 @@ watch(logoutStatus, async (status) => {
 })
 
 const handleLogout = async () => {
-  try {
-    await logout()
+    logout()
     hasFetchedSession.value = false
     router.push({name: 'login'})
-  } catch (e) {
-    console.error('Logout failed:', e)
-  }
 }
 </script>
 
