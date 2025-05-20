@@ -53,14 +53,23 @@ a {
   color: var(--color-accent);
   text-decoration: none;
 
-  &.router-link-active:not(.button) {
-  text-decoration: underline;
-  }
-
   &.button {
     padding: .3rem .7rem;
   }
 }
+
+.sidebar li a.router-link-active:not(.button) {
+      border-color: var(--color-accent);
+      background-color: var(--color-accent);
+
+      span, .nav-icon {
+        color: var(--color-background);
+      }
+
+      &:hover {
+        background-color: var(--color-accent-focus);
+      }
+  }
 
 .logo {
   width: 150px;

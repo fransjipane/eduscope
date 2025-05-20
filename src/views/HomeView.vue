@@ -1,29 +1,12 @@
 <script setup lang="ts">
-import { useAuth } from '@/composables/auth'
-import router from '@/router'
-import { useQueryCache } from '@pinia/colada'
-import { toRef, watch } from 'vue'
+import { useAuthStore } from '@/stores/authStore'
 
-const { logout, hasFetchedSession, logoutStatus } = useAuth()
-const queryCache = useQueryCache()
-const user = toRef(queryCache.getQueryData(['user']))
+const {user} = useAuthStore()
 
-watch(logoutStatus, async (status) => {
-  if (status === 'success') {
-    router.push({name: 'login'})
-  }
-})
-
-const handleLogout = async () => {
-    logout()
-    hasFetchedSession.value = false
-    router.push({name: 'login'})
-}
 </script>
 
 <template>
   <main>
-    <button @click="handleLogout">Uitloggen</button>
-    {{ user }}
+    <h1>Welcome back, {{ user?.first_name }}!</h1>
   </main>
 </template>

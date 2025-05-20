@@ -31,19 +31,16 @@ import IconPlus from '../icons/IconPlus.vue';
       </div>
       <ul>
       <li>
-        <router-link :to="{name: 'home'}">
+        <router-link :to="{name: 'home'}" @click="$emit('close')">
           <IconPen class="nav-icon"/>
           <span>Drafts</span>
         </router-link>
       </li>
       <li>
-        <router-link :to="{name: 'home'}">
+        <router-link :to="{name: 'add'}" @click="$emit('close')">
           <IconPlus class="nav-icon"/>
           <span>Toevoegen</span>
         </router-link>
-      </li>
-      <li>
-        <router-link :to="{name: 'home'}">LinkTitle</router-link>
       </li>
       </ul>
     </nav>
@@ -81,7 +78,7 @@ import IconPlus from '../icons/IconPlus.vue';
       border: 2px solid var(--color-primary);
 
       &:hover {
-        background-color: var(--color-primary-light);
+        background-color: var(--color-background-tint);
       }
 
       span {
@@ -96,6 +93,15 @@ import IconPlus from '../icons/IconPlus.vue';
         margin-right: 1rem;
       }
     }
+
+/*     a.active {
+      border-color: var(--color-accent);
+      background-color: var(--color-accent);
+
+      span, .nav-icon {
+        color: var(--color-background);
+      }
+    } */
   }
 }
 

@@ -1,7 +1,8 @@
 <script lang="ts" setup>
-import { useQueryCache } from '@pinia/colada';
-import { toRef } from 'vue';
 import IconSidebar from '@/components/icons/IconSidebar.vue';
+import { useAuth } from '@/composables/auth';
+import router from '@/router';
+import { watch } from 'vue';
 
 
 defineProps<{
@@ -9,8 +10,18 @@ defineProps<{
 }>()
 defineEmits(['toggle-menu'])
 
-const queryCache = useQueryCache()
-const user = toRef(queryCache.getQueryData(['user']))
+const { data: user, logout, hasFetchedSession, logoutStatus } = useAuth()
+
+watch(logoutStatus, async (status) => {
+  if (status === 'success') {
+    router.push({name: 'login'})
+  }
+})
+
+const handleLogout = async () => {
+    logout()
+    hasFetchedSession.value = false
+}
 
 </script>
 
@@ -33,7 +44,7 @@ const user = toRef(queryCache.getQueryData(['user']))
       </div>
       <div>
         <router-link class="button" v-if="!user" :to="{name: 'login'}">Login</router-link>
-        <p v-if="user">Hey, {{ user }}</p>
+        <router-link class="button" @click="handleLogout" v-if="user" :to="{name: 'login'}">Uitloggen</router-link>
     </div>
     </div>
   </header>
