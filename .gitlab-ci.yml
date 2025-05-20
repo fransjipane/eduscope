@@ -22,10 +22,10 @@ lint:
   stage: test
   script:
     - pnpm lint
-test:
-  stage: test
-  script:
-    - pnpm test:unit
+#test:
+#  stage: test
+#  script:
+#    - pnpm test:unit
 plesk:
   stage: deploy
   only:

@@ -4,7 +4,7 @@
 
 <style lang="scss" scoped>
   span {
-    color: red;
+    color: var(--alert-text);
     font-weight: 400;
   }
 </style>
