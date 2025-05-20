@@ -4,7 +4,7 @@ import FormField from '../molecules/FormField.vue';
 import { emailRegex } from '@/types';
 import { useAuth } from '@/composables/auth';
 import router from '@/router';
-import ErrorLabel from '../atoms/ErrorLabel.vue';
+import ErrorAlert from '../atoms/ErrorAlert.vue';
 
 const { login, loginServerError, loginStatus } = useAuth()
 
@@ -31,6 +31,10 @@ const serverError = computed(() => {
     return "Onjuiste gegevens. Probeer nog eens opnieuw."
   }
 
+  if (loginServerError.value?.status as number >= 500) {
+    return "Er is iets misgegaan. Probeer het later opnieuw"
+  }
+
   return ''
 })
 
@@ -51,7 +55,7 @@ const tryLogin = () => {
 <template>
   <form @submit.prevent="tryLogin" novalidate>
   <h1>Aanmelden</h1>
-  <ErrorLabel v-if="serverError">{{ serverError }}</ErrorLabel>
+  <ErrorAlert v-if="serverError">{{ serverError }}</ErrorAlert>
   <FormField id="email"
              v-model="email"
              type="email"
@@ -65,9 +69,6 @@ const tryLogin = () => {
              label="Wachtwoord"
              :error="passwordError"></FormField>
   <button type="submit">Aanmelden</button>
-  <div class="register">
-    <p>Nog geen account? <a href="#">Registreer hier</a></p>
-  </div>
 </form>
 </template>
 
@@ -84,11 +85,6 @@ const tryLogin = () => {
     box-shadow: 0px 10px 15px 0px rgba(0,0,0,0.35);
     border-radius: 10px;
 
-    .register {
-      margin-top: 2rem;
-      text-align: center;
-    }
-
     h1 {
       width: 75%;
       text-align: center;
@@ -101,6 +97,7 @@ const tryLogin = () => {
 
     button {
       width: 100%;
+      font-size: 1rem;
     }
   }
 
