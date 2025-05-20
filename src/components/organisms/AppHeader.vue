@@ -1,4 +1,27 @@
 <script lang="ts" setup>
+import IconSidebar from '@/components/icons/IconSidebar.vue';
+import { useAuth } from '@/composables/auth';
+import router from '@/router';
+import { watch } from 'vue';
+
+
+defineProps<{
+  menuOpen: boolean
+}>()
+defineEmits(['toggle-menu'])
+
+const { data: user, logout, hasFetchedSession, logoutStatus } = useAuth()
+
+watch(logoutStatus, async (status) => {
+  if (status === 'success') {
+    router.push({name: 'login'})
+  }
+})
+
+const handleLogout = async () => {
+    logout()
+    hasFetchedSession.value = false
+}
 
 </script>
 
@@ -6,14 +29,23 @@
   <header>
     <div class="container header-container">
       <div>
-        <img src="#" alt="Logo">
+        <button
+        class="menu-button"
+        @click="$emit('toggle-menu')"
+        aria-label="Navigatiemenu openen of sluiten"
+        :aria-expanded="menuOpen"
+        aria-controls="sidebar-nav"
+      >
+       <IconSidebar/>
+      </button>
       </div>
-      <nav>
-        <ul>
-          <li><a href="#">Login</a></li>
-          <li><a href="#">Registreer</a></li>
-        </ul>
-      </nav>
+      <div>
+        <img class="logo" src="/src/assets/img/eduscope.png" alt="Eduscope Logo">
+      </div>
+      <div>
+        <router-link class="button" v-if="!user" :to="{name: 'login'}">Login</router-link>
+        <router-link class="button" @click="handleLogout" v-if="user" :to="{name: 'login'}">Uitloggen</router-link>
+    </div>
     </div>
   </header>
 </template>
@@ -26,19 +58,20 @@
     display: flex;
     height: 4rem;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
 
-    ul {
+    div {
+      flex: 1;
       display: flex;
-      align-items: center;
-      gap: 2rem;
 
-      li a {
-        padding: .8rem .9rem;
-        text-decoration: none;
-        font-size: 1.1rem;
+      &:nth-child(2) {
+        justify-content: center;
+      }
+
+      &:nth-child(3) {
+        justify-content: end;
       }
     }
-  }
+    }
   }
 </style>

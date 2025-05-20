@@ -13,6 +13,12 @@ const routes = [
       meta: writerMeta
     },
     {
+      path: '/add',
+      name: 'add',
+      component: () => import('../views/AddView.vue'),
+      meta: writerMeta
+    },
+    {
       path: '/admin',
       name: 'admin',
       component: () => import('../views/HomeView.vue'),
@@ -38,9 +44,14 @@ const router = createRouter({
 router.beforeEach(async (to) => {
   const { refresh, hasFetchedSession } = useAuth()
 
-  if (!hasFetchedSession.value) {
+  if (!hasFetchedSession.value && to.name !== 'login') {
     hasFetchedSession.value = true
-    await refresh()
+    try {
+      await refresh()
+    }
+    catch {
+      return
+    }
   }
 
   return authGuard(to)
