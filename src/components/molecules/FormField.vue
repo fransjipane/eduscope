@@ -46,15 +46,4 @@ const model = defineModel()
   span {
     display: block;
   }
-
-  input {
-    border: 1px solid #949494;
-    outline: 1px solid transparent;
-    border-radius: 5px;
-  }
-
-  input:focus {
-    outline: 2px solid var(--color-accent);
-    border-color: var(--color-accent);
-  }
 </style>

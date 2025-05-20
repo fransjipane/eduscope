@@ -2,13 +2,19 @@
 @use './fonts.scss';
 
 :root {
-  --color-primary: #0081A7;
+  --color-primary: #02789c;
+  --color-primary-light: #f1fafd;
   --color-background: #f5f5f5;
   --color-accent: #BF0000;
   --color-accent-focus: #9f0000;
   --color-text-black: #050505;
   --color-text-white: #fcfcfc;
   --color-highlight: #F6BD60;
+
+  --alert-background: #fddee1;
+  --alert-text: #c6091c;
+
+  --container-padding: 1rem;
 }
 
 *,

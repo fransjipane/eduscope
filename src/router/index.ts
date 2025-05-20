@@ -40,7 +40,7 @@ router.beforeEach(async (to) => {
 
   if (!hasFetchedSession.value) {
     hasFetchedSession.value = true
-    await refresh()
+    refresh()
   }
 
   return authGuard(to)
