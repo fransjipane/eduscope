@@ -14,6 +14,7 @@ main {
 
 .container {
   max-width: 100vw;
+  width: 100%;
   margin: 0 auto;
   padding: var(--container-padding);
 }
@@ -46,10 +47,6 @@ main {
   }
 }
 
-h1, h2, h3 {
-  color: var(--color-primary);
-}
-
 a {
   color: var(--color-accent);
   text-decoration: none;
@@ -58,19 +55,6 @@ a {
     padding: .3rem .7rem;
   }
 }
-
-.sidebar li a.router-link-active:not(.button) {
-      border-color: var(--color-accent);
-      background-color: var(--color-accent);
-
-      span, .nav-icon {
-        color: var(--color-background);
-      }
-
-      &:hover {
-        background-color: var(--color-accent-focus);
-      }
-  }
 
 .logo {
   width: 150px;
@@ -83,6 +67,7 @@ ul {
   padding: 0;
 }
 
+// To be scoped
 button:not(.menu-button), .button {
   background-color: var(--color-accent);
   color: var(--color-text-white);

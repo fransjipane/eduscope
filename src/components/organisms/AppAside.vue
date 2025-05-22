@@ -39,7 +39,7 @@ import IconPlus from '../icons/IconPlus.vue';
       <li>
         <router-link :to="{name: 'add'}" @click="$emit('close')">
           <IconPlus class="nav-icon"/>
-          <span>Toevoegen</span>
+          <span>Nieuw concept</span>
         </router-link>
       </li>
       </ul>
@@ -76,9 +76,22 @@ import IconPlus from '../icons/IconPlus.vue';
     a {
       display: flex;
       align-items: center;
-      padding: 1rem;
+      padding: .75rem 1rem;
       font-weight: 600;
       border: 2px solid var(--color-primary);
+
+      &.router-link-active:not(.button) {
+      border-color: var(--color-accent);
+      background-color: var(--color-accent);
+
+      span, .nav-icon {
+        color: var(--color-background);
+      }
+
+      &:hover {
+        background-color: var(--color-accent-focus);
+      }
+  }
 
       &:hover {
         background-color: var(--color-background-tint);
@@ -131,23 +144,15 @@ import IconPlus from '../icons/IconPlus.vue';
   overflow: hidden;
 }
 
-.slide-left-right-enter-from {
-  transform: translateX(-100%);
-  opacity: 0;
-}
-
-.slide-left-right-enter-to {
-  transform: translateX(0);
-  opacity: 1;
-}
-
-.slide-left-right-leave-from {
-  transform: translateX(0);
-  opacity: 1;
-}
-
+.slide-left-right-enter-from,
 .slide-left-right-leave-to {
   transform: translateX(-100%);
   opacity: 0;
+}
+
+.slide-left-right-enter-to,
+.slide-left-right-leave-from {
+  transform: translateX(0);
+  opacity: 1;
 }
 </style>

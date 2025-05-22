@@ -53,7 +53,7 @@ const handleLogout = async () => {
 
 <style lang="scss" scoped>
   header {
-    border-bottom: 1px solid var(--color-accent);
+    border-bottom: var(--border-grey-thin);;
 
     .header-container {
     display: flex;
