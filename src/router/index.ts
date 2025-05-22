@@ -13,7 +13,7 @@ const routes = [
       meta: writerMeta
     },
     {
-      path: '/add',
+      path: '/nieuw',
       name: 'add',
       component: () => import('../views/AddView.vue'),
       meta: writerMeta
