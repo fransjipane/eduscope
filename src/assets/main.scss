@@ -24,7 +24,7 @@ main {
   justify-content: center;
   align-items: center;
   width: 100%;
-  height: 100%;
+  height: 100%
 }
 
 .visually-hidden {
@@ -54,6 +54,12 @@ a {
   &.button {
     padding: .3rem .7rem;
   }
+}
+
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-style: solid;
+  outline-offset: 2px;
 }
 
 .logo {

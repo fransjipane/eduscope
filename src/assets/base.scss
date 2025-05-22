@@ -10,6 +10,7 @@
   --color-accent-focus: #9f0000;
   --color-text-black: #050505;
   --color-text-white: #fcfcfc;
+  --color-text-grey: #23292d;
   --color-highlight: #F6BD60;
 
   --alert-background: #fddee1;
@@ -18,6 +19,7 @@
   --container-padding: 1rem;
 
   --border-grey-thin: 1px solid #d0d0d0;
+  --border-red: 2px solid var(--color-accent);
 }
 
 *,

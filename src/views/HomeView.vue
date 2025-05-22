@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import BorderButton from '@/components/atoms/BorderButton.vue';
-import FillButton from '@/components/atoms/FillButton.vue';
+import BorderLink from '@/components/atoms/BorderLink.vue';
+import FillLink from '@/components/atoms/FillLink.vue';
 import IconCircle from '@/components/icons/IconCircle.vue';
 
 </script>
@@ -9,6 +9,7 @@ import IconCircle from '@/components/icons/IconCircle.vue';
   <main>
     <section>
       <h1>Mijn concepten</h1>
+      <!-- To be component -->
       <ul>
         <li>
           <div class="top">
@@ -23,44 +24,8 @@ import IconCircle from '@/components/icons/IconCircle.vue';
               Laatst bewerkt: 12 juni 2025 - 13:04
             </div>
             <div class="buttons">
-              <BorderButton>Bewerk</BorderButton>
-              <FillButton>Voorbeeld</FillButton>
-            </div>
-          </div>
-        </li>
-                <li>
-          <div class="top">
-            <h2>Lorem ipsum dolor, sit amet consectetur adipisicing...</h2>
-            <div class="status"><span>In beoordeling</span><IconCircle class="status-icon in-review"></IconCircle></div>
-          </div>
-          <div class="center">
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Modi, doloremque! Optio, eius ut quo magnam nisi, sunt praesentium minima inventore, quaerat perspiciatis a debiti...</p>
-          </div>
-          <div class="bottom">
-            <div class="updated">
-              Laatst bewerkt: 12 juni 2025 - 13:04
-            </div>
-            <div class="buttons">
-              <BorderButton>Bewerk</BorderButton>
-              <FillButton>Voorbeeld</FillButton>
-            </div>
-          </div>
-        </li>
-                <li>
-          <div class="top">
-            <h2>Lorem ipsum dolor, sit amet consectetur adipisicing...</h2>
-            <div class="status"><span>Niet goedgekeurd</span><IconCircle class="status-icon not-approved"></IconCircle></div>
-          </div>
-          <div class="center">
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Modi, doloremque! Optio, eius ut quo magnam nisi, sunt praesentium minima inventore, quaerat perspiciatis a debiti...</p>
-          </div>
-          <div class="bottom">
-            <div class="updated">
-              Laatst bewerkt: 12 juni 2025 - 13:04
-            </div>
-            <div class="buttons">
-              <BorderButton>Bewerk</BorderButton>
-              <FillButton>Voorbeeld</FillButton>
+              <BorderLink :to="{name: 'edit', params: {id: 1}}">Bewerk</BorderLink>
+              <FillLink :to="{name: 'preview', params: {id: 1}}" >Voorbeeld</FillLink>
             </div>
           </div>
         </li>
@@ -71,6 +36,7 @@ import IconCircle from '@/components/icons/IconCircle.vue';
 
 <style lang="scss" scoped>
   h1 {
+    font-weight: 500;
     margin-bottom: 1rem;
   }
 
@@ -81,7 +47,7 @@ import IconCircle from '@/components/icons/IconCircle.vue';
 
     li {
     padding: 1rem;
-    border: 2px solid var(--color-accent);
+    border: var(--border-red);
     border-radius: 10px;
 
     .top {
@@ -126,7 +92,7 @@ import IconCircle from '@/components/icons/IconCircle.vue';
         display: flex;
         gap: .5rem;
 
-        button {
+        a {
           flex: 1;
           box-shadow: none;
         }

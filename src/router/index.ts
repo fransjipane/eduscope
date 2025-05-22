@@ -13,6 +13,20 @@ const routes = [
       meta: writerMeta
     },
     {
+      path: '/:id',
+      name: 'edit',
+      component: () => import('../views/EditView.vue'),
+      meta: writerMeta,
+      props: true,
+    },
+    {
+      path: '/:id/preview',
+      name: 'preview',
+      component: () => import('../views/PreviewView.vue'),
+      meta: writerMeta,
+      props: true,
+    },
+    {
       path: '/nieuw',
       name: 'add',
       component: () => import('../views/AddView.vue'),

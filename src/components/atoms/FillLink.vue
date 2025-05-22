@@ -1,9 +1,18 @@
+<script lang="ts" setup>
+import type { RouteLocationAsRelativeGeneric } from 'vue-router';
+
+  defineProps<{
+    to: RouteLocationAsRelativeGeneric
+  }>()
+
+</script>
+
 <template>
-  <button><slot></slot></button>
+  <RouterLink class="button-link" :to="to"><slot></slot></RouterLink>
 </template>
 
 <style lang="scss" scoped>
-  button:not(.menu-button), .button {
+  .button-link {
     background-color: var(--color-accent);
     color: var(--color-text-white);
     font-weight: 600;
@@ -11,9 +20,11 @@
     padding: .8rem .7rem;
     border-radius: 50px;
     box-shadow: 0px 10px 15px 0px rgba(0,0,0,0.35);
-    border: none;
-    outline: none;
+    width: 100%;
+    height: auto;
+    border: 2px solid var(--color-accent);
     transition: background-color ease-in-out .3s;
+    text-align: center;
 
     &:hover {
     background-color: var(--color-accent-focus);
