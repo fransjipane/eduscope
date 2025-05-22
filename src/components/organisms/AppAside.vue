@@ -14,7 +14,7 @@ import IconPlus from '../icons/IconPlus.vue';
   <Transition name="slide-left-right">
   <aside
     v-show="open"
-    class="sidebar container"
+    class="sidebar"
     id="sidebar-nav"
     role="navigation"
     aria-label="Hoofdnavigatie"
@@ -33,7 +33,7 @@ import IconPlus from '../icons/IconPlus.vue';
       <li>
         <router-link :to="{name: 'home'}" @click="$emit('close')">
           <IconPen class="nav-icon"/>
-          <span>Drafts</span>
+          <span>Concepten</span>
         </router-link>
       </li>
       <li>
@@ -46,6 +46,9 @@ import IconPlus from '../icons/IconPlus.vue';
     </nav>
   </aside>
   </Transition>
+  <Transition name="fade">
+  <span v-if="open" class="backdrop"></span>
+  </Transition>
 </template>
 
 <style scoped lang="scss">
@@ -53,7 +56,7 @@ import IconPlus from '../icons/IconPlus.vue';
 .sidebar {
   display: block;
   position: fixed;
-  width: 100%;
+  width: 80%;
   min-height: 100%;
   z-index: 1000;
   top: 0;
@@ -87,25 +90,41 @@ import IconPlus from '../icons/IconPlus.vue';
       }
 
       .nav-icon {
-        width: 2rem;
+        width: 1.8rem;
         height: auto;
         color: var(--color-accent);
         margin-right: 1rem;
       }
     }
-
-/*     a.active {
-      border-color: var(--color-accent);
-      background-color: var(--color-accent);
-
-      span, .nav-icon {
-        color: var(--color-background);
-      }
-    } */
   }
 }
 
+.backdrop {
+  content: '';
+  position: fixed;
+  top: 0;
+  height: 100vh;
+  width: 100vw;
+  background: #000000;
+  opacity: .4;
+}
+
 // Transition
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.fade-enter-to,
+.fade-leave-from {
+  opacity: 0.4;
+}
+
 .slide-left-right-enter-active,
 .slide-left-right-leave-active {
   transition: all 0.3s ease;

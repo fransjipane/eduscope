@@ -36,6 +36,7 @@ const handleLogout = async () => {
         :aria-expanded="menuOpen"
         aria-controls="sidebar-nav"
       >
+      <span class="visually-hidden">Menu</span>
        <IconSidebar/>
       </button>
       </div>
@@ -43,7 +44,7 @@ const handleLogout = async () => {
         <img class="logo" src="/src/assets/img/eduscope.png" alt="Eduscope Logo">
       </div>
       <div>
-        <router-link class="button" v-if="!user" :to="{name: 'login'}">Login</router-link>
+        <router-link class="button" v-if="!user" :to="{name: 'login'}">Aanmelden</router-link>
         <router-link class="button" @click="handleLogout" v-if="user" :to="{name: 'login'}">Uitloggen</router-link>
     </div>
     </div>
