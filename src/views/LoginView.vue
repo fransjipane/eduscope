@@ -7,10 +7,8 @@ useTitle().value = "Login"
 
 <template>
   <main class="center-container">
-    <LoginForm/>
+    <LoginForm />
   </main>
 </template>
 
-<style lang="scss" scoped>
-
-</style>
+<style lang="scss" scoped></style>

@@ -14,18 +14,21 @@ import IconCircle from '@/components/icons/IconCircle.vue';
         <li>
           <div class="top">
             <h2>Lorem ipsum dolor, sit amet consectetur adipisicing...</h2>
-            <div class="status"><span>Goedgekeurd</span><IconCircle class="status-icon approved"></IconCircle></div>
+            <div class="status"><span>Goedgekeurd</span>
+              <IconCircle class="status-icon approved"></IconCircle>
+            </div>
           </div>
           <div class="center">
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Modi, doloremque! Optio, eius ut quo magnam nisi, sunt praesentium minima inventore, quaerat perspiciatis a debiti...</p>
+            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Modi, doloremque! Optio, eius ut quo magnam
+              nisi, sunt praesentium minima inventore, quaerat perspiciatis a debiti...</p>
           </div>
           <div class="bottom">
             <div class="updated">
               Laatst bewerkt: 12 juni 2025 - 13:04
             </div>
             <div class="buttons">
-              <BorderLink :to="{name: 'edit', params: {id: 1}}">Bewerk</BorderLink>
-              <FillLink :to="{name: 'preview', params: {id: 1}}" >Voorbeeld</FillLink>
+              <BorderLink :to="{ name: 'edit', params: { id: 1 } }">Bewerk</BorderLink>
+              <FillLink :to="{ name: 'preview', params: { id: 1 } }">Voorbeeld</FillLink>
             </div>
           </div>
         </li>
@@ -35,17 +38,17 @@ import IconCircle from '@/components/icons/IconCircle.vue';
 </template>
 
 <style lang="scss" scoped>
-  h1 {
-    font-weight: 500;
-    margin-bottom: 1rem;
-  }
+h1 {
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
 
-  ul {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
+ul {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 
-    li {
+  li {
     padding: 1rem;
     border: var(--border-red);
     border-radius: 10px;
@@ -104,5 +107,5 @@ import IconCircle from '@/components/icons/IconCircle.vue';
       }
     }
   }
-  }
+}
 </style>

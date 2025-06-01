@@ -3,56 +3,46 @@ import LeftArrow from '@/components/icons/LeftArrow.vue';
 import IconPen from '../icons/IconPen.vue';
 import IconPlus from '../icons/IconPlus.vue';
 
-  defineProps<{
-    open: boolean,
-  }>()
+defineProps<{
+  open: boolean,
+}>()
 
-  defineEmits(['close'])
+defineEmits(['close'])
 </script>
 
 <template>
   <Transition name="slide-left-right">
-  <aside
-    v-show="open"
-    class="sidebar"
-    id="sidebar-nav"
-    role="navigation"
-    aria-label="Hoofdnavigatie"
-  >
-    <nav>
-      <div class="close">
-        <button class="menu-button"
-          @click="$emit('close')"
-          aria-label="Navigatie sluiten"
-        >
-          <span class="visually-hidden">Sluiten</span>
-          <LeftArrow/>
-        </button>
-      </div>
-      <ul>
-      <li>
-        <router-link :to="{name: 'home'}" @click="$emit('close')">
-          <IconPen class="nav-icon"/>
-          <span>Concepten</span>
-        </router-link>
-      </li>
-      <li>
-        <router-link :to="{name: 'add'}" @click="$emit('close')">
-          <IconPlus class="nav-icon"/>
-          <span>Nieuw concept</span>
-        </router-link>
-      </li>
-      </ul>
-    </nav>
-  </aside>
+    <aside v-show="open" class="sidebar" id="sidebar-nav" role="navigation" aria-label="Hoofdnavigatie">
+      <nav>
+        <div class="close">
+          <button class="menu-button" @click="$emit('close')" aria-label="Navigatie sluiten">
+            <span class="visually-hidden">Sluiten</span>
+            <LeftArrow />
+          </button>
+        </div>
+        <ul>
+          <li>
+            <router-link :to="{ name: 'home' }" @click="$emit('close')">
+              <IconPen class="nav-icon" />
+              <span>Concepten</span>
+            </router-link>
+          </li>
+          <li>
+            <router-link :to="{ name: 'add' }" @click="$emit('close')">
+              <IconPlus class="nav-icon" />
+              <span>Nieuw artikel</span>
+            </router-link>
+          </li>
+        </ul>
+      </nav>
+    </aside>
   </Transition>
   <Transition name="fade">
-  <span v-if="open" class="backdrop"></span>
+    <span v-if="open" class="backdrop"></span>
   </Transition>
 </template>
 
 <style scoped lang="scss">
-
 .sidebar {
   display: block;
   position: fixed;
@@ -81,17 +71,18 @@ import IconPlus from '../icons/IconPlus.vue';
       border: 2px solid var(--color-primary);
 
       &.router-link-active:not(.button) {
-      border-color: var(--color-accent);
-      background-color: var(--color-accent);
+        border-color: var(--color-accent);
+        background-color: var(--color-accent);
 
-      span, .nav-icon {
-        color: var(--color-background);
-      }
+        span,
+        .nav-icon {
+          color: var(--color-background);
+        }
 
-      &:hover {
-        background-color: var(--color-accent-focus);
+        &:hover {
+          background-color: var(--color-accent-focus);
+        }
       }
-  }
 
       &:hover {
         background-color: var(--color-background-tint);

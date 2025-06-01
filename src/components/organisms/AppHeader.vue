@@ -14,13 +14,13 @@ const { data: user, logout, hasFetchedSession, logoutStatus } = useAuth()
 
 watch(logoutStatus, async (status) => {
   if (status === 'success') {
-    router.push({name: 'login'})
+    router.push({ name: 'login' })
   }
 })
 
 const handleLogout = async () => {
-    logout()
-    hasFetchedSession.value = false
+  logout()
+  hasFetchedSession.value = false
 }
 
 </script>
@@ -29,33 +29,29 @@ const handleLogout = async () => {
   <header>
     <div class="container header-container">
       <div>
-        <button
-        class="menu-button"
-        @click="$emit('toggle-menu')"
-        aria-label="Navigatiemenu openen of sluiten"
-        :aria-expanded="menuOpen"
-        aria-controls="sidebar-nav"
-      >
-      <span class="visually-hidden">Menu</span>
-       <IconSidebar/>
-      </button>
+        <button class="menu-button" @click="$emit('toggle-menu')" aria-label="Navigatiemenu openen of sluiten"
+          :aria-expanded="menuOpen" aria-controls="sidebar-nav">
+          <span class="visually-hidden">Menu</span>
+          <IconSidebar />
+        </button>
       </div>
       <div>
         <img class="logo" src="/src/assets/img/eduscope.png" alt="Eduscope Logo">
       </div>
       <div>
-        <router-link class="button" v-if="!user" :to="{name: 'login'}">Aanmelden</router-link>
-        <router-link class="button" @click="handleLogout" v-if="user" :to="{name: 'login'}">Uitloggen</router-link>
-    </div>
+        <router-link class="button" v-if="!user" :to="{ name: 'login' }">Aanmelden</router-link>
+        <router-link class="button" @click="handleLogout" v-if="user" :to="{ name: 'login' }">Uitloggen</router-link>
+      </div>
     </div>
   </header>
 </template>
 
 <style lang="scss" scoped>
-  header {
-    border-bottom: var(--border-grey-thin);;
+header {
+  border-bottom: var(--border-grey-thin);
+  ;
 
-    .header-container {
+  .header-container {
     display: flex;
     height: 4rem;
     align-items: center;
@@ -73,6 +69,6 @@ const handleLogout = async () => {
         justify-content: end;
       }
     }
-    }
   }
+}
 </style>

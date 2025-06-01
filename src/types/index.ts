@@ -12,3 +12,4 @@ export interface ServerError {
 }
 
 export const emailRegex = /^\S+@\S+\.\S+$/
+export const allowedExtensions = ['.jpg', '.jpeg', '.png', '.gif', '.webp']

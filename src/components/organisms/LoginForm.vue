@@ -10,7 +10,7 @@ const { login, loginServerError, loginStatus } = useAuth()
 
 const email = ref('')
 const password = ref('')
-const credentials = computed(() => {return {email: email.value, password: password.value}})
+const credentials = computed(() => { return { email: email.value, password: password.value } })
 const submitted = ref(false)
 
 const emailError = computed(() => {
@@ -54,56 +54,47 @@ const tryLogin = () => {
 
 <template>
   <form @submit.prevent="tryLogin" novalidate>
-  <h1>Aanmelden</h1>
-  <ErrorAlert v-if="serverError">{{ serverError }}</ErrorAlert>
-  <FormField id="email"
-             v-model="email"
-             type="email"
-             :required="true"
-             label="E-mail"
-             :error="emailError"></FormField>
-  <FormField id="password"
-             v-model="password"
-             type="password"
-             :required="true"
-             label="Wachtwoord"
-             :error="passwordError"></FormField>
-  <button type="submit">Aanmelden</button>
-</form>
+    <h1>Aanmelden</h1>
+    <ErrorAlert v-if="serverError">{{ serverError }}</ErrorAlert>
+    <FormField id="email" v-model="email" type="email" :required="true" label="E-mail" :error="emailError"></FormField>
+    <FormField id="password" v-model="password" type="password" :required="true" label="Wachtwoord"
+      :error="passwordError"></FormField>
+    <button type="submit">Aanmelden</button>
+  </form>
 </template>
 
 <style lang="scss" scoped>
-  form {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    max-width: 30rem;
-    min-height: 20rem;
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 30rem;
+  min-height: 20rem;
+  width: 100%;
+  padding: 1.2rem;
+  margin: auto 0;
+  box-shadow: 0px 10px 15px 0px rgba(0, 0, 0, 0.35);
+  border-radius: 10px;
+
+  h1 {
+    width: 75%;
+    text-align: center;
+    border-bottom: 2px solid var(--color-primary);
+    font-size: 1.75rem;
+    padding-bottom: .75rem;
+    margin-bottom: 2rem;
+    font-weight: 600;
+  }
+
+  button {
     width: 100%;
-    padding: 1.2rem;
-    margin: auto 0;
-    box-shadow: 0px 10px 15px 0px rgba(0,0,0,0.35);
-    border-radius: 10px;
-
-    h1 {
-      width: 75%;
-      text-align: center;
-      border-bottom: 2px solid var(--color-primary);
-      font-size: 1.75rem;
-      padding-bottom: .75rem;
-      margin-bottom: 2rem;
-      font-weight: 600;
-    }
-
-    button {
-      width: 100%;
-      font-size: 1rem;
-    }
+    font-size: 1rem;
   }
+}
 
-  @media (min-width: 30rem) {
-    form {
-      padding: 3rem;
-    }
+@media (min-width: 30rem) {
+  form {
+    padding: 3rem;
   }
+}
 </style>

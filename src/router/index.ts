@@ -56,7 +56,7 @@ const router = createRouter({
 })
 
 router.beforeEach(async (to) => {
-  const { refresh, hasFetchedSession } = useAuth()
+  const { refresh, hasFetchedSession, loginServerError } = useAuth()
 
   if (!hasFetchedSession.value && to.name !== 'login') {
     hasFetchedSession.value = true
@@ -64,7 +64,7 @@ router.beforeEach(async (to) => {
       await refresh()
     }
     catch {
-      return
+      loginServerError.value = {status: 500, message: 'Er is iets foutgelopen'}
     }
   }
 

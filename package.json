@@ -14,11 +14,15 @@
     "format": "prettier --write src/"
   },
   "dependencies": {
+    "@apollo/client": "^3.13.8",
     "@fontsource-utils/scss": "^0.2.1",
     "@fontsource/poppins": "^5.2.6",
     "@pinia/colada": "^0.15.3",
+    "@vue/apollo-composable": "^4.2.2",
     "@vueuse/core": "^13.2.0",
     "axios": "^1.9.0",
+    "graphql": "^16.11.0",
+    "graphql-tag": "^2.12.6",
     "pinia": "^3.0.1",
     "vue": "^3.5.13",
     "vue-router": "^4.5.0"

@@ -1,13 +1,12 @@
 <script setup lang="ts">
+import NewsitemForm from '@/components/organisms/NewsitemForm.vue';
 
 </script>
 
 <template>
   <main>
-    <h1>Add view</h1>
+    <NewsitemForm />
   </main>
 </template>
 
-<style lang="scss" scoped>
-
-</style>
+<style lang="scss" scoped></style>

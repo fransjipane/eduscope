@@ -16,34 +16,33 @@ const model = defineModel()
 <template>
   <div class="input">
     <label :for="id">
-    <span class="field-label">{{ label }}</span>
-    <ErrorLabel class="field-error" v-if="error">{{ error }}</ErrorLabel>
+      <span class="field-label">{{ label }}</span>
+      <ErrorLabel class="field-error" v-if="error">{{ error }}</ErrorLabel>
     </label>
-    <input v-model="model"
-       :type="type" :id="id" :required="required">
+    <input v-model="model" :type="type" :id="id" :required="required">
   </div>
 
 
 </template>
 
 <style lang="scss" scoped>
-  .input {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    gap: .5rem;
-    margin-bottom: 1.5rem;
-  }
+.input {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: .5rem;
+  margin-bottom: 1rem;
+}
 
-  .field-label {
-    font-weight: 500;
-  }
+.field-label {
+  font-weight: 500;
+}
 
-  .field-error {
-    font-size: .9rem;
-  }
+.field-error {
+  font-size: .9rem;
+}
 
-  span {
-    display: block;
-  }
+span {
+  display: block;
+}
 </style>
