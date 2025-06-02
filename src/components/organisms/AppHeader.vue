@@ -27,6 +27,7 @@ const handleLogout = async () => {
 
 <template>
   <header>
+    <a class="skiplink" href="#main">Naar hoofdinhoud</a>
     <div class="container header-container">
       <div>
         <button class="menu-button" @click="$emit('toggle-menu')" aria-label="Navigatiemenu openen of sluiten"

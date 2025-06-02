@@ -6,6 +6,33 @@ export type User = {
   role?: "writer" | "admin",
 }
 
+export interface Category {
+  title: string
+}
+
+export interface Link {
+  url: string,
+  text: string,
+}
+
+export interface Section {
+  order: number,
+  text: string,
+}
+
+export interface Newsitem {
+  id: number,
+  status: "SENT" | "DECLINED" | "DRAFT" | "READY",
+  writer?: User,
+  title: string,
+  sections: Section[],
+  links?: Link[],
+  updated_at: string,
+  image_url?: string,
+  image_alt: string,
+  admin_comment?: string,
+}
+
 export interface ServerError {
   status: number,
   message: string,

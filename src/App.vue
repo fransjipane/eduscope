@@ -9,7 +9,7 @@ const isAsideOpen = ref(false)
 <template>
   <AppHeader @toggle-menu="isAsideOpen = !isAsideOpen" :menu-open="isAsideOpen" />
   <AppAside :open="isAsideOpen" @close="isAsideOpen = false"></AppAside>
-  <RouterView class="container" />
+  <RouterView id="main" class=" container" />
 </template>
 
 <style lang="scss" scoped></style>
