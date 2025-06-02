@@ -6,35 +6,33 @@ import IconCircle from '@/components/icons/IconCircle.vue';
 </script>
 
 <template>
-  <main>
-    <section>
-      <h1>Mijn concepten</h1>
-      <!-- To be component -->
-      <ul>
-        <li>
-          <div class="top">
-            <h2>Lorem ipsum dolor, sit amet consectetur adipisicing...</h2>
-            <div class="status"><span>Goedgekeurd</span>
-              <IconCircle class="status-icon approved"></IconCircle>
-            </div>
+  <section>
+    <h1>Mijn concepten</h1>
+    <!-- To be component -->
+    <ul>
+      <li>
+        <div class="top">
+          <h2>Lorem ipsum dolor, sit amet consectetur adipisicing...</h2>
+          <div class="status"><span>Goedgekeurd</span>
+            <IconCircle class="status-icon approved"></IconCircle>
           </div>
-          <div class="center">
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Modi, doloremque! Optio, eius ut quo magnam
-              nisi, sunt praesentium minima inventore, quaerat perspiciatis a debiti...</p>
+        </div>
+        <div class="center">
+          <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Modi, doloremque! Optio, eius ut quo magnam
+            nisi, sunt praesentium minima inventore, quaerat perspiciatis a debiti...</p>
+        </div>
+        <div class="bottom">
+          <div class="updated">
+            Laatst bewerkt: 12 juni 2025 - 13:04
           </div>
-          <div class="bottom">
-            <div class="updated">
-              Laatst bewerkt: 12 juni 2025 - 13:04
-            </div>
-            <div class="buttons">
-              <BorderLink :to="{ name: 'edit', params: { id: 1 } }">Bewerk</BorderLink>
-              <FillLink :to="{ name: 'preview', params: { id: 1 } }">Voorbeeld</FillLink>
-            </div>
+          <div class="buttons">
+            <BorderLink :to="{ name: 'edit', params: { id: 1 } }">Bewerk</BorderLink>
+            <FillLink :to="{ name: 'preview', params: { id: 1 } }">Voorbeeld</FillLink>
           </div>
-        </li>
-      </ul>
-    </section>
-  </main>
+        </div>
+      </li>
+    </ul>
+  </section>
 </template>
 
 <style lang="scss" scoped>

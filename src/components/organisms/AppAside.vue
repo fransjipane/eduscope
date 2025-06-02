@@ -2,12 +2,16 @@
 import LeftArrow from '@/components/icons/LeftArrow.vue';
 import IconPen from '../icons/IconPen.vue';
 import IconPlus from '../icons/IconPlus.vue';
+import { useAuth } from '@/composables/auth';
 
 defineProps<{
   open: boolean,
 }>()
 
 defineEmits(['close'])
+
+const { data: user } = useAuth()
+
 </script>
 
 <template>
@@ -20,6 +24,7 @@ defineEmits(['close'])
             <LeftArrow />
           </button>
         </div>
+        <h2>{{ user?.role }}</h2>
         <ul>
           <li>
             <router-link :to="{ name: 'home' }" @click="$emit('close')">
@@ -38,7 +43,7 @@ defineEmits(['close'])
     </aside>
   </Transition>
   <Transition name="fade">
-    <span v-if="open" class="backdrop"></span>
+    <span v-if="open" @click="$emit('close')" class="backdrop"></span>
   </Transition>
 </template>
 
@@ -55,6 +60,15 @@ defineEmits(['close'])
   right: 0;
   background-color: var(--color-background);
   padding: var(--container-padding);
+  border-right: var(--border-grey-thin);
+
+  h2 {
+    color: var(--color-text-black);
+    text-transform: uppercase;
+    font-weight: 600;
+    padding-bottom: .5rem;
+    margin-bottom: .5rem;
+  }
 
   .close {
     margin-bottom: 1rem;
@@ -100,6 +114,23 @@ defineEmits(['close'])
         margin-right: 1rem;
       }
     }
+  }
+}
+
+@media (min-width: 60rem) {
+  .sidebar {
+    display: block !important;
+    position: static;
+    width: 100%;
+    padding-top: 0;
+
+    .close {
+      display: none;
+    }
+  }
+
+  .backdrop {
+    display: none;
   }
 }
 

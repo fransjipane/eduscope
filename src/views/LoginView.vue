@@ -6,9 +6,9 @@ useTitle().value = "Login"
 </script>
 
 <template>
-  <main class="center-container">
+  <div class="center-container">
     <LoginForm />
-  </main>
+  </div>
 </template>
 
 <style lang="scss" scoped></style>

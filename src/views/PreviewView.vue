@@ -37,10 +37,8 @@ const newsitems = [
 </script>
 
 <template>
-  <main>
-    <AppArticle :newsitem="newsitems[0]"></AppArticle>
-    <NewsList :newsitems="newsitems"></NewsList>
-  </main>
+  <AppArticle :newsitem="newsitems[0]"></AppArticle>
+  <NewsList :newsitems="newsitems"></NewsList>
 </template>
 
 <style lang="scss" scoped></style>

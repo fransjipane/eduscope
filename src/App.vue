@@ -8,8 +8,28 @@ const isAsideOpen = ref(false)
 
 <template>
   <AppHeader @toggle-menu="isAsideOpen = !isAsideOpen" :menu-open="isAsideOpen" />
-  <AppAside :open="isAsideOpen" @close="isAsideOpen = false"></AppAside>
-  <RouterView id="main" class=" container" />
+  <main id="main" class="container">
+    <AppAside :open="isAsideOpen" @close="isAsideOpen = false"></AppAside>
+    <div class="main-content">
+      <RouterView />
+    </div>
+  </main>
 </template>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.main-content {
+  height: 100%;
+}
+
+@media (min-width: 60rem) {
+  main {
+    display: grid;
+    grid-template-columns: 15rem 1fr;
+    gap: 0;
+  }
+
+  .main-content {
+    padding-left: 1rem;
+  }
+}
+</style>
