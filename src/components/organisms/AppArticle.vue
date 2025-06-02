@@ -123,7 +123,7 @@ article {
   }
 }
 
-@media (min-width: 40rem) {
+@media (min-width: 50rem) {
 
   article {
     display: grid;

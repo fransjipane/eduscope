@@ -2,7 +2,6 @@
 import LeftArrow from '@/components/icons/LeftArrow.vue';
 import IconPen from '../icons/IconPen.vue';
 import IconPlus from '../icons/IconPlus.vue';
-import { useAuth } from '@/composables/auth';
 
 defineProps<{
   open: boolean,
@@ -10,7 +9,6 @@ defineProps<{
 
 defineEmits(['close'])
 
-const { data: user } = useAuth()
 
 </script>
 
@@ -24,7 +22,7 @@ const { data: user } = useAuth()
             <LeftArrow />
           </button>
         </div>
-        <h2>{{ user?.role }}</h2>
+        <h2>beheer</h2>
         <ul>
           <li>
             <router-link :to="{ name: 'home' }" @click="$emit('close')">
