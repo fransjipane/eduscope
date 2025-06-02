@@ -156,7 +156,7 @@ const saveNewsItem = () => {
       </label>
       <select id="category" v-model="selectedCategoryId">
         <option disabled value="0">-- Selecteer een rubriek --</option>
-        <option v-for="cat in categories?.data" :key="cat.id" :value="cat.id">
+        <option v-for="cat in categories" :key="cat.id" :value="cat.id">
           {{ cat.title }}
         </option>
       </select>

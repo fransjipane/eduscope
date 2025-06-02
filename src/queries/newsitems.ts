@@ -6,7 +6,7 @@ import { useQuery } from '@pinia/colada'
 export const useDrafts = () => {
   const draftsQuery = useQuery({
     key: () => ['drafts'],
-    query: () => getDrafts().then(res => res.data),
+    query: () => getDrafts().then(res => res.data.data),
     staleTime: 1000 * 60 * 5,
 
   })
@@ -19,7 +19,7 @@ export const useDraftById =  (id: string) => {
 
  return useQuery({
     key: () => ['drafts', id],
-    query: () => getDraftById(id).then(res => res.data),
+    query: () => getDraftById(id).then(res => res.data.data),
     staleTime: 1000 * 60 * 5,
   })
 

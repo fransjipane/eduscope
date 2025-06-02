@@ -11,7 +11,7 @@ const { data: drafts, isLoading } = useDrafts()
   <section>
     <h1>Mijn concepten</h1>
     <!-- To be component -->
-    <DraftList v-if="!isLoading" :drafts="drafts?.data" />
+    <DraftList v-if="!isLoading" :drafts="drafts" />
     <span v-else>Loading...</span>
   </section>
 </template>

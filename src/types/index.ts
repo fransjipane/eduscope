@@ -13,8 +13,16 @@ export type ApiResponse<T> = {
 
 export interface Category {
   id: number,
+  weight: number,
   title: string
 }
+
+export type CategoryInput =  {
+  id: number,
+  weight?: number,
+  title?: string
+}
+
 
 export interface Link {
   url: string,

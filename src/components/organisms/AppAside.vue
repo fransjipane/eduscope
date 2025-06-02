@@ -2,12 +2,15 @@
 import LeftArrow from '@/components/icons/LeftArrow.vue';
 import IconPen from '../icons/IconPen.vue';
 import IconPlus from '../icons/IconPlus.vue';
+import { useAuth } from '@/composables/auth';
 
 defineProps<{
   open: boolean,
 }>()
 
 defineEmits(['close'])
+
+const { data: user } = useAuth()
 
 
 </script>
@@ -34,6 +37,12 @@ defineEmits(['close'])
             <router-link :to="{ name: 'add' }" @click="$emit('close')">
               <IconPlus class="nav-icon" />
               <span>Nieuw artikel</span>
+            </router-link>
+          </li>
+          <li v-if="user?.role === 'admin'">
+            <router-link :to="{ name: 'categories' }" @click="$emit('close')">
+              <IconPlus class="nav-icon" />
+              <span>Rubrieken</span>
             </router-link>
           </li>
         </ul>

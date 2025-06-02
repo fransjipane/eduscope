@@ -33,6 +33,12 @@ const routes = [
       meta: writerMeta
     },
     {
+      path: '/rubrieken',
+      name: 'categories',
+      component: () => import('../views/CategoriesView.vue'),
+      meta: adminMeta
+    },
+    {
       path: '/admin',
       name: 'admin',
       component: () => import('../views/HomeView.vue'),
