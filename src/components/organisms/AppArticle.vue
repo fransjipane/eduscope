@@ -1,28 +1,28 @@
 <script lang="ts" setup>
 import IconClock from '@/components/icons/IconClock.vue';
-import { computed } from 'vue';
-import { useTimeAgo } from '../../composables/timeAgo';
 import type { Newsitem } from '@/types';
+import TimeAgo from '../atoms/TimeAgo.vue';
 
 
-const props = defineProps<{
-  newsitem: Newsitem
+defineProps<{
+  newsitem?: Newsitem
 }>()
 
-const publishedAgo = computed(() => useTimeAgo(props.newsitem.updated_at));
 
 
 </script>
 
 <template>
-  <article>
+  <article v-if="newsitem">
     <div class="content">
       <h1>{{ newsitem.title }}</h1>
       <div class="info">
         <div class="author"><span class="author-label">{{ newsitem.writer?.first_name + " " +
           newsitem.writer?.last_name }}</span></div>
         <div class="posted">
-          <IconClock class="clock-icon" /><time ::datetime="newsitem.updated_at">{{ publishedAgo }}</time>
+          <IconClock class="clock-icon" /><time ::datetime="newsitem.updated_at">
+            <TimeAgo :time="newsitem.updated_at"></TimeAgo>
+          </time>
         </div>
       </div>
       <figure>
@@ -75,7 +75,7 @@ img {
 }
 
 figure {
-  margin: 1rem 0 .5rem 0;
+  margin: 0 0 .5rem 0;
 }
 
 p {

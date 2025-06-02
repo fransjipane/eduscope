@@ -12,6 +12,12 @@ main {
   flex: 1;
 }
 
+h1 {
+  font-weight: 500;
+  margin-bottom: 1rem;
+  font-size: clamp(1.5rem, 4vw, 1.9rem);
+}
+
 .skiplink {
   font-size: .88rem;
   line-height: .88rem;

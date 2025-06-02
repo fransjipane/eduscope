@@ -2,23 +2,42 @@
 import { ref, computed } from 'vue'
 import FormField from '../molecules/FormField.vue'
 import SectionField from '../molecules/SectionField.vue'
-import { allowedExtensions } from '@/types'
+import { allowedExtensions, type Link, type NewsitemInput, type Section } from '@/types'
+import LinkField from '../molecules/LinkField.vue'
+import { useDraft } from '@/mutations/newsitem'
+import ErrorAlert from '../atoms/ErrorAlert.vue'
+import FileField from '../molecules/FileField.vue'
 
 
 const title = ref('')
 const sections = ref<string[]>([''])
-const img = ref()
+const links = ref<Link[]>([
+  {
+    url: '',
+    text: ''
+  }
+])
+const img = ref<File>()
 const imgAlt = ref('')
-const newsItem = computed(() => {
+const newsItem = computed<NewsitemInput>(() => {
+  const mappedSections: Section[] = sections.value.map((section, index) => ({
+    order: index + 1,
+    text: section
+  }))
+
   return {
     title: title.value,
-    sections: sections.value,
-    img: img.value,
-    img_alt: imgAlt.value,
+    category_id: 1,
+    sections: mappedSections,
+    links: links.value,
+    image_url: img.value,
+    image_alt: imgAlt.value,
   }
 })
 const submitted = ref(false)
 const addedSecton = ref(false)
+const addedLink = ref(false)
+
 
 const titleError = computed(() => {
   if (!submitted.value) return ''
@@ -32,17 +51,51 @@ const sectionError = computed(() => {
   return ''
 })
 
+const isValidUrl = (url: string): boolean => {
+  return url.startsWith('http://') || url.startsWith('https://');
+};
+
+const linkError = computed(() => {
+  if (!submitted.value && !addedLink.value) return '';
+
+  const link = newsItem.value.links[0];
+
+  if (!link?.url && !link?.text) {
+    return 'Voeg minstens één link toe met een URL en weer te geven tekst.';
+  }
+
+  if (!link.url) {
+    return 'De URL ontbreekt. Bijvoorbeeld: https://voorbeeld.com';
+  }
+
+  if (!isValidUrl(link.url)) {
+    return 'De URL moet beginnen met "http://" of "https://".';
+  }
+
+  if (!link.text) {
+    return 'Geef een weer te geven tekst bij de link.';
+  }
+
+  return '';
+});
+
 const imgError = computed(() => {
   if (!submitted.value) return ''
-  if (!newsItem.value.img) return 'Voorzie een afbeelding'
-  if (!allowedExtensions.some(ext => img.value.toLowerCase().endsWith(ext))) return 'Ongeldige afbeeldingsindeling. Toegestane formaten: jpg, jpeg, png, gif, webp.'
+
+  if (!img.value) return 'Voorzie een afbeelding'
+
+  const fileName = img.value.name.toLowerCase()
+  if (!allowedExtensions.some(ext => fileName.endsWith(ext))) {
+    return 'Ongeldige afbeeldingsindeling. Toegestane formaten: jpg, jpeg, png, gif, webp.'
+  }
+
   return ''
 })
 
 const imgAltError = computed(() => {
   if (!submitted.value) return ''
-  if (!newsItem.value.img_alt) return 'Voorzie een tekst die de afbeelding omschrijft.'
-  if (!newsItem.value.img_alt) return 'Voorzie een tekst die de afbeelding omschrijft.'
+  if (!newsItem.value.image_alt) return 'Voorzie een tekst die de afbeelding omschrijft.'
+  if (!newsItem.value.image_alt) return 'Voorzie een tekst die de afbeelding omschrijft.'
   return ''
 })
 
@@ -55,8 +108,27 @@ const addSection = (i: number) => {
   if (sections.value[i]) sections.value.push('')
 }
 
+const removeLink = (i: number) => {
+  if (links.value.length !== 1) links.value.splice(i, 1)
+}
+
+const addLink = (i: number) => {
+  addedLink.value = true
+  if (links.value[i].url && links.value[i].text && !linkError.value) links.value.push({
+    text: '',
+    url: ''
+  })
+}
+
+const { mutate: addDraft, serverError } = useDraft()
+
+
+
 const saveNewsItem = () => {
   submitted.value = true
+  if (!titleError.value && !sectionError.value && !imgError.value && !imgAltError.value && !linkError.value) {
+    addDraft(newsItem.value);
+  }
 }
 
 </script>
@@ -64,20 +136,32 @@ const saveNewsItem = () => {
 <template>
   <form @submit.prevent="saveNewsItem" novalidate>
     <h1>Nieuw artikel</h1>
-    <!-- <ErrorAlert v-if="serverError">{{ serverError }}</ErrorAlert> -->
+    <ErrorAlert v-if="serverError">{{ serverError.message }}</ErrorAlert>
     <FormField id="title" v-model="title" type="text" :required="true" label="Titel" :error="titleError"></FormField>
+
     <div class="section" v-for="(section, index) in sections" :key="index">
-      <SectionField id="section" v-model="sections[index]" :required="false" :label="`Sectie ${index + 1}`"
+      <SectionField id="section" v-model="sections[index]" :required="true" :label="`Sectie ${index + 1}`"
         :error="sectionError" />
       <div class="buttons">
-        <button type="button" @click="addSection(index)">Sectie toevoegen</button>
-        <button type="button" @click="removeSection(index)">Sectie verwijderen</button>
+        <button :disabled="!!sectionError" type="button" @click="addSection(index)">Sectie toevoegen</button>
+        <button :disabled="!!sectionError" type="button" @click="removeSection(index)">Sectie verwijderen</button>
       </div>
     </div>
-    <FormField id="img" v-model="img" :required="true" type="file" label="Afbeelding" :error="imgError"></FormField>
+
+    <FileField id="img" v-model="img" :required="true" type="file" label="Afbeelding" :error="imgError"></FileField>
+
     <FormField id="img_alt" v-model="imgAlt" :required="true" type="text" label="Alternatieve tekst afbeelding"
       :error="imgAltError"></FormField>
 
+    <div class="link" v-for="(link, index) in links" :key="index">
+      <LinkField v-model="links[index]" :label="`Link ${index + 1}`" :id="`link ${index + 1}`" :required="true"
+        :error="linkError" />
+      <div class=" buttons">
+        <button :disabled="!!linkError" type="button" @click="addLink(index)">Link toevoegen</button>
+        <button :disabled="!!linkError" type="button" @click="removeLink(index)">Link verwijderen</button>
+      </div>
+
+    </div>
     <button type="submit" @click="saveNewsItem">Opslaan</button>
   </form>
 </template>
@@ -85,37 +169,42 @@ const saveNewsItem = () => {
 <style lang="scss" scoped>
 .section {
   margin-bottom: 1rem;
+}
 
-  .buttons {
-    display: flex;
-    gap: .3rem;
+.buttons {
+  display: flex;
+  gap: .3rem;
 
-    button {
-      flex: 1;
-      background-color: var(--color-background);
-      color: var(--color-text--black);
-      box-shadow: unset;
+  button {
+    flex: 1;
+    background-color: var(--color-background);
+    color: var(--color-text--black);
+    box-shadow: unset;
 
-      &:first-child {
-        border: var(--border-blue);
+    &:disabled {
+      opacity: .5;
+      text-decoration: line-through;
+    }
 
-        &:hover {
-          background-color: var(--color-primary);
-        }
-      }
-
-      &:nth-child(2) {
-        border: var(--border-red);
-
-        &:hover {
-          background-color: var(--color-accent);
-        }
-      }
+    &:first-child {
+      border: var(--border-blue);
 
       &:hover {
-        cursor: pointer;
-        color: var(--color-text-white);
+        background-color: var(--color-primary);
       }
+    }
+
+    &:nth-child(2) {
+      border: var(--border-red);
+
+      &:hover {
+        background-color: var(--color-accent);
+      }
+    }
+
+    &:hover {
+      cursor: pointer;
+      color: var(--color-text-white);
     }
   }
 }
@@ -123,5 +212,6 @@ const saveNewsItem = () => {
 
 button[type="submit"] {
   width: 100%;
+  margin: 1.2rem 0;
 }
 </style>

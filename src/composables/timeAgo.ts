@@ -1,7 +1,7 @@
 export const useTimeAgo = (dateString: string) => {
   const now = new Date();
   const date = new Date(dateString);
-  const diffInSeconds = Math.floor((now.getDate() - date.getDate()) / 1000);
+  const diffInSeconds = Math.floor((now.getTime() - date.getTime()) / 1000);
 
   if (diffInSeconds < 60) {
       return `${diffInSeconds} ${diffInSeconds === 1 ? 'seconde' : 'seconden'} geleden`;

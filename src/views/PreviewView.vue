@@ -1,7 +1,21 @@
 <script setup lang="ts">
 import AppArticle from '@/components/organisms/AppArticle.vue';
 import NewsList from '@/components/organisms/NewsList.vue';
+import { useDraftById } from '@/queries/newsitems';
+import { watch } from 'vue';
+import { useRoute } from 'vue-router';
 
+const route = useRoute()
+
+const { data: draft, isLoading, refetch } = useDraftById(route.params.id as string)
+
+
+watch(
+  () => route.params.id,
+  () => {
+    refetch()
+  }
+)
 
 // TODO: Replace with fetched data
 const newsitems = [
@@ -37,8 +51,11 @@ const newsitems = [
 </script>
 
 <template>
-  <AppArticle :newsitem="newsitems[0]"></AppArticle>
-  <NewsList :newsitems="newsitems"></NewsList>
+  <div v-if="!isLoading">
+    <AppArticle :newsitem="draft?.data"></AppArticle>
+    <NewsList :newsitems="newsitems"></NewsList>
+  </div>
+  <span v-else>Loading...</span>
 </template>
 
 <style lang="scss" scoped></style>

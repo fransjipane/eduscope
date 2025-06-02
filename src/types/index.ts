@@ -6,6 +6,11 @@ export type User = {
   role?: "writer" | "admin",
 }
 
+export type ApiResponse<T> = {
+  data: T;
+};
+
+
 export interface Category {
   title: string
 }
@@ -31,6 +36,15 @@ export interface Newsitem {
   image_url?: string,
   image_alt: string,
   admin_comment?: string,
+}
+
+export type NewsitemInput = {
+  title: string,
+  category_id: number,
+  sections: Section[]
+  links: Link[]
+  image_url?: File
+  image_alt: string
 }
 
 export interface ServerError {
