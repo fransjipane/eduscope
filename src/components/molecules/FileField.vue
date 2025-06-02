@@ -19,7 +19,6 @@ function onChange(e: Event) {
   }
 }
 
-const model = defineModel<File | string | null>()
 </script>
 
 <template>
@@ -28,7 +27,7 @@ const model = defineModel<File | string | null>()
       <span class="field-label">{{ label }}</span>
       <ErrorLabel class="field-error" v-if="error">{{ error }}</ErrorLabel>
     </label>
-    <input @change="onChange($event)" v-model="model" :type="type" :id="id" :required="required">
+    <input @change="onChange($event)" :type="type" :id="id" :required="required">
   </div>
 
 

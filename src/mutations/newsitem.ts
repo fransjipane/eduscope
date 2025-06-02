@@ -1,11 +1,15 @@
 import { addDraft } from "@/api/newsitems"
 import type { AxiosError } from "axios"
 import type {  NewsitemInput, ServerError } from "@/types"
-import { useMutation } from "@pinia/colada"
+import { useMutation, useQueryCache } from "@pinia/colada"
 import { ref } from "vue"
+import { useRouter } from 'vue-router'
+
 
 export const useDraft = () => {
   const serverError = ref<ServerError | null>()
+  const router = useRouter()
+  const queryCache = useQueryCache()
 
   const mutation =  useMutation({
     mutation: (payload: NewsitemInput) => addDraft(payload),
@@ -17,8 +21,10 @@ export const useDraft = () => {
       }
     },
 
-    onSuccess() {
+    async onSuccess() {
     serverError.value = null
+    queryCache.invalidateQueries({ key: ['drafts'], active: null})
+    await router.push({ name: 'home' })
   }
   })
 

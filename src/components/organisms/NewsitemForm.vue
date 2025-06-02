@@ -7,9 +7,13 @@ import LinkField from '../molecules/LinkField.vue'
 import { useDraft } from '@/mutations/newsitem'
 import ErrorAlert from '../atoms/ErrorAlert.vue'
 import FileField from '../molecules/FileField.vue'
+import { useCategories } from '@/queries/categories'
+import ErrorLabel from '../atoms/ErrorLabel.vue'
 
+const { data: categories } = useCategories()
 
 const title = ref('')
+const selectedCategoryId = ref<number>(0)
 const sections = ref<string[]>([''])
 const links = ref<Link[]>([
   {
@@ -27,7 +31,7 @@ const newsItem = computed<NewsitemInput>(() => {
 
   return {
     title: title.value,
-    category_id: 1,
+    category_id: selectedCategoryId.value,
     sections: mappedSections,
     links: links.value,
     image_url: img.value,
@@ -35,7 +39,7 @@ const newsItem = computed<NewsitemInput>(() => {
   }
 })
 const submitted = ref(false)
-const addedSecton = ref(false)
+const addedSection = ref(false)
 const addedLink = ref(false)
 
 
@@ -45,9 +49,15 @@ const titleError = computed(() => {
   return ''
 })
 
+const categoryError = computed(() => {
+  if (!submitted.value) return ''
+  if (!selectedCategoryId.value) return 'Selecteer een categorie'
+  return ''
+})
+
 const sectionError = computed(() => {
-  if (!submitted.value && !addedSecton.value) return ''
-  if (!newsItem.value.sections[0]) return 'Je moet minstens 1 sectie schrijven.'
+  if (!submitted.value && !addedSection.value) return ''
+  if (!newsItem.value.sections[0].text) return 'Je moet minstens 1 sectie schrijven.'
   return ''
 })
 
@@ -104,7 +114,7 @@ const removeSection = (i: number) => {
 }
 
 const addSection = (i: number) => {
-  addedSecton.value = true
+  addedSection.value = true
   if (sections.value[i]) sections.value.push('')
 }
 
@@ -139,6 +149,19 @@ const saveNewsItem = () => {
     <ErrorAlert v-if="serverError">{{ serverError.message }}</ErrorAlert>
     <FormField id="title" v-model="title" type="text" :required="true" label="Titel" :error="titleError"></FormField>
 
+    <div class="input">
+      <label for="category">
+        <span class="field-label">Rubriek</span>
+        <ErrorLabel class="field-error">{{ categoryError }}</ErrorLabel>
+      </label>
+      <select id="category" v-model="selectedCategoryId">
+        <option disabled value="0">-- Selecteer een rubriek --</option>
+        <option v-for="cat in categories?.data" :key="cat.id" :value="cat.id">
+          {{ cat.title }}
+        </option>
+      </select>
+    </div>
+
     <div class="section" v-for="(section, index) in sections" :key="index">
       <SectionField id="section" v-model="sections[index]" :required="true" :label="`Sectie ${index + 1}`"
         :error="sectionError" />
@@ -162,7 +185,7 @@ const saveNewsItem = () => {
       </div>
 
     </div>
-    <button type="submit" @click="saveNewsItem">Opslaan</button>
+    <button type="submit">Opslaan</button>
   </form>
 </template>
 

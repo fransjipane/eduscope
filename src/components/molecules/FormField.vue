@@ -26,22 +26,6 @@ const model = defineModel()
 </template>
 
 <style lang="scss" scoped>
-.input {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  gap: .5rem;
-  margin-bottom: 1rem;
-}
-
-.field-label {
-  font-weight: 500;
-}
-
-.field-error {
-  font-size: .9rem;
-}
-
 span {
   display: block;
 }
