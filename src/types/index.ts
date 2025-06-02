@@ -12,13 +12,13 @@ export type ApiResponse<T> = {
 
 
 export interface Category {
-  id: number,
+  id?: number,
   weight: number,
   title: string
 }
 
 export type CategoryInput =  {
-  id: number,
+  id?: number,
   weight?: number,
   title?: string
 }

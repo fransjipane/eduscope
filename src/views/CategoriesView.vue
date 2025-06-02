@@ -1,53 +1,89 @@
 <template>
-  <h1>Beheer rubrieken</h1>
+  <div class="top">
+    <h1>Beheer rubrieken</h1>
+    <button @click="openDialog">Nieuwe rubriek</button>
+  </div>
   <ul v-if="categories">
     <li v-for="category in categories" :key="category.id">
-      <form @submit.prevent="updateCategory(category)" novalidate>
-        <h2>{{ category.title }}</h2>
-        <SuccessAlert v-if="successMessage[category.id]">
-          {{ successMessage[category.id] }}
-        </SuccessAlert>
-        <ErrorAlert v-if="serverError[category.id]">
-          {{ serverError[category.id] }}
-        </ErrorAlert>
-        <FormField type="text" v-model="category.title" :label="'Titel'" :id="'title-' + category.id" :required="true"
-          :error="''">
-        </FormField>
-        <FormField type="number" v-model="category.weight" :label="'Gewicht'" :id="'weight-' + category.id"
-          :required="true" :error="''"></FormField>
-        <button type="submit">Opslaan</button>
-      </form>
+      <CategoryForm :new="false" :category="category" />
     </li>
   </ul>
   <span v-else>Loading...</span>
+  <dialog ref="dialog">
+    <button @click="closeDialog">Sluiten</button>
+    <CategoryForm :new="true" :category="{ id: 0, title: 'Nieuwe rubriek', weight: 0 }"></CategoryForm>
+  </dialog>
 </template>
 
 <script setup lang="ts">
-import ErrorAlert from '@/components/atoms/ErrorAlert.vue';
-import FormField from '@/components/molecules/FormField.vue';
+import CategoryForm from '@/components/organisms/CategoryForm.vue';
 import { useCategories } from '@/queries/categories';
-import { useUpdateCategory } from '@/mutations/categories';
-import type { CategoryInput } from '@/types';
-import SuccessAlert from '@/components/atoms/SuccessAlert.vue';
+import { useTemplateRef } from 'vue';
 
 const { data: categories } = useCategories()
 
-const { mutate: update, serverError, successMessage } = useUpdateCategory()
+const dialog = useTemplateRef('dialog')
 
-const updateCategory = async (category: CategoryInput) => {
-  update(category)
+const openDialog = () => {
+  dialog.value?.showModal()
+};
 
-  setTimeout(() => {
-    successMessage.value[category.id] = ''
-  }, 3000)
-}
+const closeDialog = () => {
+  dialog.value?.close();
+};
+
 </script>
 
 <style lang="scss" scoped>
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+
+  h1 {
+    margin: 0;
+  }
+
+  button {
+    box-shadow: unset;
+  }
+}
+
+dialog {
+  border: none;
+  border-radius: 8px;
+  padding: 1rem;
+  max-width: 400px;
+  width: 100%;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+
+  button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 1rem 1rem 0 0;
+  }
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
 ul {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1rem;
+  align-items: start;
+
+  li {
+    padding: 1rem;
+    border: var(--border-blue);
+  }
 
   @media (min-width: 30rem) {
     grid-template-columns: repeat(2, 1fr);

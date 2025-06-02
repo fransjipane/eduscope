@@ -9,5 +9,9 @@ const updateCategory = async (payload: CategoryInput) => {
   return await myAxios.patch(`/categories/${payload.id}`, payload)
   }
 
+  const addCategory = async (payload: CategoryInput) => {
+    return await myAxios.post(`/categories`, payload)
+    }
 
-export {getCategories, updateCategory}
+
+export {getCategories, updateCategory, addCategory}
