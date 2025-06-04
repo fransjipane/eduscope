@@ -22,7 +22,16 @@
     ></FormField>
     <button type="submit">Opslaan</button>
   </form>
-  <button class="delete-button" v-if="!props.new" @click="handleDelete">Verwijder</button>
+  <button class="delete-button" v-if="!props.new" @click="openDialog">Verwijder</button>
+  <dialog ref="dialog">
+    <button @click="closeDialog" type="button" class="close">Sluiten</button>
+    <h2>Weet je het zeker dat je deze rubriek wilt verwijderen</h2>
+    <p>Dit zal alle nieuwsitems onder deze rubriek verwijderen.</p>
+    <div class="buttons">
+      <button @click="closeDialog" type="button">Nee</button>
+      <button @click="handleDelete" type="button">Ja</button>
+    </div>
+  </dialog>
 </template>
 
 <script setup lang="ts">
@@ -31,7 +40,7 @@ import FormField from '@/components/molecules/FormField.vue'
 import { useAddCategory, useDeleteCategory, useUpdateCategory } from '@/mutations/categories'
 import type { Category } from '@/types'
 import SuccessAlert from '@/components/atoms/SuccessAlert.vue'
-import { computed, ref } from 'vue'
+import { computed, ref, useTemplateRef } from 'vue'
 
 const props = defineProps<{
   category: Category
@@ -77,6 +86,16 @@ const alertError = computed(
     deleteError.value.message ||
     '',
 )
+const dialog = useTemplateRef('dialog')
+
+const openDialog = () => {
+  dialog.value?.showModal()
+}
+
+const closeDialog = () => {
+  dialog.value?.close()
+  successMessage.value = ''
+}
 
 const handleDelete = () => {
   deleteCategory(props.category.id as number)
@@ -108,15 +127,48 @@ form {
   }
 }
 
-button {
+button:not(.close, .delete-button) {
   box-shadow: unset;
   margin-top: auto;
   width: 100%;
 }
 
+dialog {
+  padding: 4rem 2rem;
+
+  h2 {
+    line-height: 120%;
+    margin-bottom: 0.7rem;
+  }
+
+  .buttons {
+    display: flex;
+    flex-direction: row;
+    margin-top: 1rem;
+    gap: 1rem;
+
+    button {
+      border: var(--border-red);
+    }
+
+    button:first-child {
+      background-color: var(--color-background);
+      color: var(--color-text-black);
+      border: var(--border-red);
+
+      &:hover {
+        background-color: var(--color-accent);
+        color: var(--color-text-white);
+      }
+    }
+  }
+}
+
 .delete-button {
   background-color: var(--color-primary);
   margin-top: 0.5rem;
+  box-shadow: unset;
+  width: 100%;
 
   &:hover {
     background-color: var(--color-primary-focus);

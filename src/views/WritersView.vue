@@ -21,7 +21,6 @@
     <section class="admins">
       <div class="heading">
         <h2>Administrators</h2>
-        <p>Demoveer administrators naar redacteurs</p>
       </div>
       <ul>
         <UserCard v-for="admin in admins" :key="admin.id" :user="admin" :promote="false"></UserCard>
