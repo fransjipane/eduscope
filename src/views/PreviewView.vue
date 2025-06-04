@@ -52,7 +52,7 @@ const newsitems = [
 
 <template>
   <div v-if="!isLoading">
-    <AppArticle :newsitem="draft?.data"></AppArticle>
+    <AppArticle :newsitem="draft"></AppArticle>
     <NewsList :newsitems="newsitems"></NewsList>
   </div>
   <span v-else>Loading...</span>

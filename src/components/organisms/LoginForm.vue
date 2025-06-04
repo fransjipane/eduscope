@@ -1,16 +1,18 @@
 <script lang="ts" setup>
-import { computed, ref, watch } from 'vue';
-import FormField from '../molecules/FormField.vue';
-import { emailRegex } from '@/types';
-import { useAuth } from '@/composables/auth';
-import router from '@/router';
-import ErrorAlert from '../atoms/ErrorAlert.vue';
+import { computed, ref, watch } from 'vue'
+import FormField from '../molecules/FormField.vue'
+import { emailRegex } from '@/types'
+import { useAuth } from '@/composables/auth'
+import router from '@/router'
+import ErrorAlert from '../atoms/ErrorAlert.vue'
 
 const { login, loginServerError, loginStatus } = useAuth()
 
 const email = ref('')
 const password = ref('')
-const credentials = computed(() => { return { email: email.value, password: password.value } })
+const credentials = computed(() => {
+  return { email: email.value, password: password.value }
+})
 const submitted = ref(false)
 
 const emailError = computed(() => {
@@ -28,19 +30,19 @@ const passwordError = computed(() => {
 
 const serverError = computed(() => {
   if (loginServerError.value?.status === 401) {
-    return "Onjuiste gegevens. Probeer nog eens opnieuw."
+    return 'Onjuiste gegevens. Probeer nog eens opnieuw.'
   }
 
-  if (loginServerError.value?.status as number >= 500) {
-    return "Er is iets misgegaan. Probeer het later opnieuw"
+  if ((loginServerError.value?.status as number) >= 500) {
+    return 'Er is iets misgegaan. Probeer het later opnieuw'
   }
 
   return ''
 })
 
 watch(loginStatus, async (status) => {
-  if (status === "success") {
-    router.push({ name: 'home' })
+  if (status === 'success') {
+    await router.push({ name: 'home' })
   }
 })
 
@@ -49,16 +51,29 @@ const tryLogin = () => {
   if (emailError.value || passwordError.value) return
   login(credentials.value)
 }
-
 </script>
 
 <template>
   <form @submit.prevent="tryLogin" novalidate>
     <h1>Aanmelden</h1>
     <ErrorAlert v-if="serverError">{{ serverError }}</ErrorAlert>
-    <FormField id="email" v-model="email" type="email" :required="true" label="E-mail" :error="emailError"></FormField>
-    <FormField id="password" v-model="password" type="password" :required="true" label="Wachtwoord"
-      :error="passwordError"></FormField>
+    <FormField
+      :autofocus="true"
+      id="email"
+      v-model="email"
+      type="email"
+      :required="true"
+      label="E-mail"
+      :error="emailError"
+    ></FormField>
+    <FormField
+      id="password"
+      v-model="password"
+      type="password"
+      :required="true"
+      label="Wachtwoord"
+      :error="passwordError"
+    ></FormField>
     <button type="submit">Aanmelden</button>
   </form>
 </template>
@@ -81,7 +96,7 @@ form {
     text-align: center;
     border-bottom: 2px solid var(--color-primary);
     font-size: 1.75rem;
-    padding-bottom: .75rem;
+    padding-bottom: 0.75rem;
     margin-bottom: 2rem;
     font-weight: 600;
   }

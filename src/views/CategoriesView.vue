@@ -10,7 +10,7 @@
   </ul>
   <span v-else>Loading...</span>
   <dialog ref="dialog">
-    <button @click="closeDialog">Sluiten</button>
+    <button @click="closeDialog" class="close">Sluiten</button>
     <CategoryForm :new="true" :category="{ id: 0, title: 'Nieuwe rubriek', weight: 0 }"></CategoryForm>
   </dialog>
 </template>
@@ -48,30 +48,6 @@ const closeDialog = () => {
   button {
     box-shadow: unset;
   }
-}
-
-dialog {
-  border: none;
-  border-radius: 8px;
-  padding: 1rem;
-  max-width: 400px;
-  width: 100%;
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  margin: 0;
-
-  button {
-    position: absolute;
-    top: 0;
-    right: 0;
-    margin: 1rem 1rem 0 0;
-  }
-}
-
-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.5);
 }
 
 ul {

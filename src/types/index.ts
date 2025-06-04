@@ -1,55 +1,61 @@
 export type User = {
-  id?: number,
-  first_name?: string,
-  last_name?: string,
-  email?: string,
-  role?: "writer" | "admin",
+  id: number
+  first_name: string
+  last_name: string
+  email: string
+  role: 'writer' | 'admin'
 }
 
 export type ApiResponse<T> = {
-  data: T;
-};
+  data: T
+}
 
+export interface ErrorResponse {
+  response: {
+    data: {
+      message: string
+    }
+  }
+}
 
 export interface Category {
-  id?: number,
-  weight: number,
+  id?: number
+  weight: number
   title: string
 }
 
-export type CategoryInput =  {
-  id?: number,
-  weight?: number,
+export type CategoryInput = {
+  id?: number
+  weight?: number
   title?: string
 }
 
-
 export interface Link {
-  url: string,
-  text: string,
+  url: string
+  text: string
 }
 
 export interface Section {
-  order: number,
-  text: string,
+  order: number
+  text: string
 }
 
 export interface Newsitem {
-  id: number,
-  status: "SENT" | "DECLINED" | "DRAFT" | "READY",
-  writer?: User,
-  title: string,
-  sections: Section[],
-  links?: Link[],
-  updated_at: string,
-  image_url?: string,
-  image_alt: string,
-  admin_comment?: string,
+  id: number
+  status: 'SENT' | 'DECLINED' | 'DRAFT' | 'READY'
+  writer?: User
+  title: string
+  sections: Section[]
+  links?: Link[]
+  updated_at: string
+  image_url?: string
+  image_alt: string
+  admin_comment?: string
 }
 
 export type NewsitemInput = {
-  title: string,
-  category_id: number,
+  title: string
+  category_id: number
   sections: Section[]
   links: Link[]
   image_url?: File
@@ -57,8 +63,8 @@ export type NewsitemInput = {
 }
 
 export interface ServerError {
-  status: number,
-  message: string,
+  status: number
+  message: string
 }
 
 export const emailRegex = /^\S+@\S+\.\S+$/

@@ -1,8 +1,8 @@
-import type {  CategoryInput } from "@/types"
+import type {  CategoryInput, ServerError } from "@/types"
 import { useQueryCache, useMutation } from "@pinia/colada"
 import { ref } from "vue"
 import { AxiosError } from "axios"
-import { addCategory, updateCategory } from "@/api/categories"
+import { addCategory, deleteCategory, updateCategory } from "@/api/categories"
 
 export const useUpdateCategory = () => {
   const serverError = ref<Record<number, string>>({})
@@ -58,4 +58,27 @@ export const useAddCategory = () => {
   })
 
   return {...mutation, serverError, successMessage}
+}
+
+export const useDeleteCategory = () => {
+  const serverError = ref<ServerError>({status: 0, message: ''})
+  const queryCache = useQueryCache()
+
+  const mutation =  useMutation({
+    mutation: async (id: number) => {
+      await deleteCategory(id)
+      return id as number
+    },
+
+    onError(error: AxiosError) {
+        serverError.value.status = error.status as number
+        serverError.value.message = error.message
+      },
+
+    onSuccess() {
+       queryCache.invalidateQueries({key: ['categories'], active: null})
+    },
+  })
+
+  return {...mutation, serverError}
 }

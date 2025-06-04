@@ -45,6 +45,12 @@ const { data: user } = useAuth()
               <span>Rubrieken</span>
             </router-link>
           </li>
+          <li v-if="user?.role === 'admin'">
+            <router-link :to="{ name: 'writers' }" @click="$emit('close')">
+              <IconPlus class="nav-icon" />
+              <span>Redacteurs</span>
+            </router-link>
+          </li>
         </ul>
       </nav>
     </aside>

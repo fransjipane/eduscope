@@ -147,7 +147,9 @@ const saveNewsItem = () => {
   <form @submit.prevent="saveNewsItem" novalidate>
     <h1>Nieuw artikel</h1>
     <ErrorAlert v-if="serverError">{{ serverError.message }}</ErrorAlert>
-    <FormField id="title" v-model="title" type="text" :required="true" label="Titel" :error="titleError"></FormField>
+    <FormField :autofocus="true" id="title" v-model="title" type="text" :required="true" label="Titel"
+      :error="titleError">
+    </FormField>
 
     <div class="input">
       <label for="category">

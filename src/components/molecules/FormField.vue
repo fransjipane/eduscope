@@ -7,7 +7,8 @@ defineProps<{
   label: string,
   error: string,
   type: InputTypeHTMLAttribute,
-  required: boolean
+  required: boolean,
+  autofocus?: boolean
 }>()
 
 const model = defineModel()
@@ -19,7 +20,7 @@ const model = defineModel()
       <span class="field-label">{{ label }}</span>
       <ErrorLabel class="field-error" v-if="error">{{ error }}</ErrorLabel>
     </label>
-    <input v-model="model" :type="type" :id="id" :required="required">
+    <input :autofocus="autofocus" v-model="model" :type="type" :id="id" :required="required">
   </div>
 
 
