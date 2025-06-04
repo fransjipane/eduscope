@@ -1,7 +1,7 @@
 import { inviteWriter, promoteWriter } from '@/api/users'
 import type { ErrorResponse, ServerError } from '@/types'
 import { useQueryCache, useMutation } from '@pinia/colada'
-import { Axios, type AxiosError, type AxiosResponse } from 'axios'
+import { type AxiosError } from 'axios'
 import { ref } from 'vue'
 
 export const usePromoteWriter = () => {
