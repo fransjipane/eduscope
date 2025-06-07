@@ -9,7 +9,7 @@ export const useLogin = defineMutation(() => {
   const serverError = ref<ServerError | null>()
 
   const mutation = useMutation({
-    mutation: (payload: { email: string; password: string }) => login(payload),
+    mutation: async (payload: { email: string; password: string }) => await login(payload),
 
     async onError(AxiosError: AxiosError) {
       serverError.value = {

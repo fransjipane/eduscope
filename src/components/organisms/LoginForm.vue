@@ -40,11 +40,14 @@ const serverError = computed(() => {
   return ''
 })
 
-watch(loginStatus, async (status) => {
-  if (status === 'success') {
-    await router.push({ name: 'home' })
-  }
-})
+watch(
+  () => loginStatus.value,
+  async (status) => {
+    if (status === 'success') {
+      await router.push({ name: 'home' })
+    }
+  },
+)
 
 const tryLogin = () => {
   submitted.value = true

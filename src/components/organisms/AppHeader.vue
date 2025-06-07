@@ -11,11 +11,14 @@ defineEmits(['toggle-menu'])
 
 const { data: user, logout, hasFetchedSession, logoutStatus } = useAuth()
 
-watch(logoutStatus, async (status) => {
-  if (status === 'success') {
-    await router.push({ name: 'login' })
-  }
-})
+watch(
+  () => logoutStatus.value,
+  async (status) => {
+    if (status === 'success') {
+      await router.push({ name: 'login' })
+    }
+  },
+)
 
 const handleLogout = async () => {
   logout()
