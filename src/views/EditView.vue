@@ -1,11 +1,18 @@
 <script setup lang="ts">
 import NewsitemForm from '@/components/organisms/NewsitemForm.vue'
 import { useDraftById } from '@/queries/newsitems.ts'
+import { watch } from 'vue'
 import { useRoute } from 'vue-router'
 
 const route = useRoute()
-const id = route.params.id as string
-const { data: newsitem } = useDraftById(id)
+const { data: newsitem, refetch } = useDraftById(route.params.id as string)
+
+watch(
+  () => route.params.id,
+  () => {
+    refetch()
+  },
+)
 </script>
 
 <template>

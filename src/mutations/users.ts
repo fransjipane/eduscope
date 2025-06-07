@@ -1,10 +1,10 @@
 import { inviteWriter, promoteWriter } from '@/api/users'
 import type { ErrorResponse, ServerError } from '@/types'
-import { useQueryCache, useMutation } from '@pinia/colada'
+import { useQueryCache, useMutation, defineMutation } from '@pinia/colada'
 import { type AxiosError } from 'axios'
 import { ref } from 'vue'
 
-export const usePromoteWriter = () => {
+export const usePromoteWriter = defineMutation(() => {
   const serverError = ref<ServerError>({ status: 0, message: '' })
   const queryCache = useQueryCache()
 
@@ -26,9 +26,9 @@ export const usePromoteWriter = () => {
   })
 
   return { ...mutation, serverError }
-}
+})
 
-export const useInviteWriter = () => {
+export const useInviteWriter = defineMutation(() => {
   const serverError = ref('')
   const successMessage = ref('')
 
@@ -40,7 +40,6 @@ export const useInviteWriter = () => {
 
     onError(error: ErrorResponse, email: string) {
       serverError.value = error.response.data.message
-      console.log(error.response.data.message)
 
       if (error.response.data.message === 'The email has already been taken.')
         serverError.value = `Er is al een uitnodiging verzonden naar ${email}`
@@ -54,4 +53,4 @@ export const useInviteWriter = () => {
   })
 
   return { ...mutation, serverError, successMessage }
-}
+})

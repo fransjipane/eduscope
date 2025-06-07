@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, watchEffect } from 'vue'
+import { ref, computed, watch } from 'vue'
 import FormField from '../molecules/FormField.vue'
 import SectionField from '../molecules/SectionField.vue'
 import {
@@ -21,6 +21,10 @@ const props = defineProps<{
 }>()
 
 const { data: categories } = useCategories()
+
+const submitted = ref(false)
+const addedSection = ref(false)
+const addedLink = ref(false)
 
 const id = ref(0)
 const title = ref('')
@@ -51,20 +55,31 @@ const newsItem = computed<NewsitemInput>(() => {
   }
 })
 
-watchEffect(() => {
-  if (props.editNewsitem) {
-    id.value = props.editNewsitem.id
-    title.value = props.editNewsitem.title
-    selectedCategoryId.value = props.editNewsitem.category?.id ?? 0
-    sections.value = props.editNewsitem.sections.map((s) => s.text)
-    links.value = props.editNewsitem.links ?? [{ url: '', text: '' }]
-    imgAlt.value = props.editNewsitem.image_alt ?? ''
-  }
-})
+watch(
+  () => props.editNewsitem,
+  (newNewsitem) => {
+    id.value = 0
+    title.value = ''
+    selectedCategoryId.value = 0
+    sections.value = ['']
+    links.value = [{ url: '', text: '' }]
+    img.value = undefined
+    imgAlt.value = ''
+    submitted.value = false
+    addedSection.value = false
+    addedLink.value = false
 
-const submitted = ref(false)
-const addedSection = ref(false)
-const addedLink = ref(false)
+    if (newNewsitem) {
+      id.value = newNewsitem.id
+      title.value = newNewsitem.title
+      selectedCategoryId.value = newNewsitem.category?.id ?? 0
+      sections.value = newNewsitem.sections.map((s) => s.text)
+      links.value = newNewsitem.links ?? [{ url: '', text: '' }]
+      imgAlt.value = newNewsitem.image_alt ?? ''
+    }
+  },
+  { immediate: true },
+)
 
 const titleError = computed(() => {
   if (!submitted.value) return ''

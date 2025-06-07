@@ -1,5 +1,7 @@
 import { getDraftById, getDrafts } from '@/api/newsitems'
-import { useQuery } from '@pinia/colada'
+import { defineQuery, useQuery } from '@pinia/colada'
+import { useRoute } from 'vue-router'
+import { computed } from 'vue'
 
 export const useDrafts = () => {
   const draftsQuery = useQuery({

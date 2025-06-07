@@ -5,7 +5,7 @@ import { defineMutation, useMutation, useQueryCache } from '@pinia/colada'
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 
-export const useDraft = () => {
+export const useDraft = defineMutation(() => {
   const serverError = ref<ServerError | null>()
   const router = useRouter()
   const queryCache = useQueryCache()
@@ -28,7 +28,7 @@ export const useDraft = () => {
   })
 
   return { ...mutation, serverError }
-}
+})
 
 export const useEditDraft = defineMutation(() => {
   const serverError = ref<ServerError | null>()
