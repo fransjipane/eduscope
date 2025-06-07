@@ -1,4 +1,8 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { useTitle } from '@vueuse/core'
+const title = useTitle()
+title.value = '404: Niet gevonden'
+</script>
 
 <template>
   <div>

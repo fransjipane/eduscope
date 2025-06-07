@@ -1,10 +1,11 @@
 <script setup lang="ts">
-
-import DraftList from '@/components/organisms/DraftList.vue';
-import { useDrafts } from '@/queries/newsitems';
+import DraftList from '@/components/organisms/DraftList.vue'
+import { useDrafts } from '@/queries/newsitems'
+import { useTitle } from '@vueuse/core'
+const title = useTitle()
+title.value = 'Concepten'
 
 const { data: drafts, isLoading } = useDrafts()
-
 </script>
 
 <template>

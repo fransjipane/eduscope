@@ -45,6 +45,12 @@ const routes = [
     meta: adminMeta,
   },
   {
+    path: '/redacteurs',
+    name: 'writers',
+    component: () => import('../views/WritersView.vue'),
+    meta: adminMeta,
+  },
+  {
     path: '/admin',
     name: 'admin',
     component: () => import('../views/HomeView.vue'),

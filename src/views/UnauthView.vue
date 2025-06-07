@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { useTitle } from '@vueuse/core';
-useTitle().value = "Unauthorized"
-
+import { useTitle } from '@vueuse/core'
+useTitle().value = 'Ongemachtigd'
 </script>
 
 <template>

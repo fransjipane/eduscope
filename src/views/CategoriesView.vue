@@ -11,14 +11,20 @@
   <span v-else>Loading...</span>
   <dialog ref="dialog">
     <button @click="closeDialog" class="close">Sluiten</button>
-    <CategoryForm :new="true" :category="{ id: 0, title: 'Nieuwe rubriek', weight: 0 }"></CategoryForm>
+    <CategoryForm
+      :new="true"
+      :category="{ id: 0, title: 'Nieuwe rubriek', weight: 0 }"
+    ></CategoryForm>
   </dialog>
 </template>
 
 <script setup lang="ts">
-import CategoryForm from '@/components/organisms/CategoryForm.vue';
-import { useCategories } from '@/queries/categories';
-import { useTemplateRef } from 'vue';
+import CategoryForm from '@/components/organisms/CategoryForm.vue'
+import { useCategories } from '@/queries/categories'
+import { useTemplateRef } from 'vue'
+import { useTitle } from '@vueuse/core'
+const title = useTitle()
+title.value = 'Rubrieken'
 
 const { data: categories } = useCategories()
 
@@ -26,12 +32,11 @@ const dialog = useTemplateRef('dialog')
 
 const openDialog = () => {
   dialog.value?.showModal()
-};
+}
 
 const closeDialog = () => {
-  dialog.value?.close();
-};
-
+  dialog.value?.close()
+}
 </script>
 
 <style lang="scss" scoped>

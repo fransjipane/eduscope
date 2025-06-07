@@ -57,6 +57,9 @@ import FormField from '@/components/molecules/FormField.vue'
 import { useInviteWriter } from '@/mutations/users.ts'
 import SuccessAlert from '@/components/atoms/SuccessAlert.vue'
 import ErrorAlert from '@/components/atoms/ErrorAlert.vue'
+import { useTitle } from '@vueuse/core'
+const title = useTitle()
+title.value = 'Redacteurs'
 
 const { data: writers, isLoading: writersLoading } = useWriters()
 const { data: admins, isLoading: adminsLoading } = useAdmins()
