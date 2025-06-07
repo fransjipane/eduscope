@@ -64,6 +64,20 @@ export type NewsitemInput = {
   image_alt: string
 }
 
+export interface Newsletter {
+  id: number
+  categories: Category[]
+  status: 'DRAFT' | 'DECLINED' | 'READY'
+  send_at: string
+}
+
+export interface NewsletterInput {
+  id?: number
+  categories?: number[]
+  status?: 'DRAFT' | 'DECLINED' | 'READY'
+  send_at?: string
+}
+
 export interface ServerError {
   status: number
   message: string

@@ -10,6 +10,7 @@ export const useLogout = () => {
     onSettled() {
       queryCache.setQueryData(['user'], null)
       queryCache.invalidateQueries({ key: ['user'], active: null })
+      queryCache.invalidateQueries({ key: ['drafts'], active: null })
     },
   })
 }

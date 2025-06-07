@@ -1,15 +1,14 @@
 <script setup lang="ts">
-import BorderLink from '@/components/atoms/BorderLink.vue';
-import FillLink from '@/components/atoms/FillLink.vue';
-import IconCircle from '@/components/icons/IconCircle.vue';
-import type { Newsitem } from '@/types';
-import TimeAgo from '../atoms/TimeAgo.vue';
+import BorderLink from '@/components/atoms/BorderLink.vue'
+import FillLink from '@/components/atoms/FillLink.vue'
+import IconCircle from '@/components/icons/IconCircle.vue'
+import type { Newsitem } from '@/types'
+import TimeAgo from '../atoms/TimeAgo.vue'
+import AppStatus from '@/components/atoms/AppStatus.vue'
 
 defineProps<{
   drafts?: Newsitem[]
 }>()
-
-
 </script>
 
 <template>
@@ -17,17 +16,13 @@ defineProps<{
     <li v-for="draft in drafts" :key="draft.id">
       <div class="top">
         <h2 v-ellipsis="{ length: 50, symbol: '...' }">{{ draft.title }}</h2>
-        <div class="status"><span>{{ draft.status }}</span>
-          <IconCircle class="status-icon approved"></IconCircle>
-        </div>
+        <AppStatus :status="draft.status" />
       </div>
       <div class="center">
         <p v-ellipsis="{ length: 200, symbol: '...' }">{{ draft.sections[0].text }}</p>
       </div>
       <div class="bottom">
-        <div class="updated">
-          Laatst bewerkt: <TimeAgo :time="draft.updated_at"></TimeAgo>
-        </div>
+        <div class="updated">Laatst bewerkt: <TimeAgo :time="draft.updated_at"></TimeAgo></div>
         <div class="buttons">
           <BorderLink :to="{ name: 'edit', params: { id: draft.id } }">Bewerk</BorderLink>
           <FillLink :to="{ name: 'preview', params: { id: draft.id } }">Voorbeeld</FillLink>
@@ -59,27 +54,13 @@ ul {
     .top {
       display: flex;
       flex-direction: column-reverse;
-      padding-bottom: .5rem;
+      padding-bottom: 0.5rem;
 
       h2 {
         font-size: 1.3rem;
         font-weight: 600;
         color: var(--color-primary);
       }
-
-      .status {
-        display: flex;
-        flex-direction: row;
-        gap: .8rem;
-        align-items: center;
-        font-size: .9rem;
-        text-transform: uppercase;
-
-        span {
-          font-weight: 300;
-        }
-      }
-
     }
 
     .center {
@@ -96,7 +77,7 @@ ul {
 
       .buttons {
         display: flex;
-        gap: .5rem;
+        gap: 0.5rem;
 
         a {
           flex: 1;
@@ -106,7 +87,7 @@ ul {
 
       .updated {
         margin-top: 1rem;
-        font-size: .9rem;
+        font-size: 0.9rem;
       }
     }
   }

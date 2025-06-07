@@ -3,32 +3,31 @@ import { getAdmins, getWriters } from '@/api/users'
 import { defineQuery, useQuery } from '@pinia/colada'
 
 export function useUser() {
-
-  const query =  useQuery({
+  const query = useQuery({
     key: () => ['user'],
-    query: () => fetchUser().then(res => res.data),
+    query: async () => await fetchUser().then((res) => res.data),
     staleTime: 1000 * 60 * 5,
   })
 
-  return {query}
+  return { query }
 }
 
 export const useWriters = defineQuery(() => {
   const query = useQuery({
     key: () => ['writers'],
-    query: () => getWriters().then(res => res.data.data),
+    query: () => getWriters().then((res) => res.data.data),
     staleTime: 1000 * 60 * 5,
   })
 
-  return {...query}
+  return { ...query }
 })
 
 export const useAdmins = defineQuery(() => {
   const query = useQuery({
     key: () => ['admins'],
-    query: () => getAdmins().then(res => res.data.data),
+    query: () => getAdmins().then((res) => res.data.data),
     staleTime: 1000 * 60 * 5,
   })
 
-  return {...query}
+  return { ...query }
 })
