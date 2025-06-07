@@ -122,6 +122,11 @@ li {
     }
   }
 }
+
+form {
+  margin-top: 1rem;
+}
+
 .status-field {
   margin-bottom: 1.5rem;
 

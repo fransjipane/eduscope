@@ -93,4 +93,23 @@ router.beforeEach(async (to) => {
   return authGuard(to)
 })
 
+let initial = true
+
+router.afterEach(() => {
+  if (initial) {
+    initial = false
+    return
+  }
+
+  setTimeout(() => {
+    const h1 = document.querySelector('main h1') as HTMLHeadingElement
+    if (!h1) {
+      return
+    }
+
+    h1.tabIndex = -1
+    h1.focus()
+  })
+})
+
 export default router
