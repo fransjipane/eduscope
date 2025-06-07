@@ -3,7 +3,6 @@ import IconSidebar from '@/components/icons/IconSidebar.vue'
 import { useAuth } from '@/composables/auth'
 import router from '@/router'
 import { watch } from 'vue'
-import { useAuthStore } from '@/stores/authStore.ts'
 
 defineProps<{
   menuOpen: boolean

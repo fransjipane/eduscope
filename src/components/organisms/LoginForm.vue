@@ -6,7 +6,7 @@ import { useAuth } from '@/composables/auth'
 import router from '@/router'
 import ErrorAlert from '../atoms/ErrorAlert.vue'
 
-const { login, loginServerError, loginStatus } = useAuth()
+const { login, loginServerError, status } = useAuth()
 
 const email = ref('')
 const password = ref('')
@@ -41,7 +41,7 @@ const serverError = computed(() => {
 })
 
 watch(
-  () => loginStatus.value,
+  () => status.value,
   async (status) => {
     if (status === 'success') {
       await router.push({ name: 'home' })

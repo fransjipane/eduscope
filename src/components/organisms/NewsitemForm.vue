@@ -15,6 +15,7 @@ import ErrorAlert from '../atoms/ErrorAlert.vue'
 import FileField from '../molecules/FileField.vue'
 import { useCategories } from '@/queries/categories'
 import ErrorLabel from '../atoms/ErrorLabel.vue'
+import CommentAlert from '@/components/atoms/CommentAlert.vue'
 
 const props = defineProps<{
   editNewsitem?: Newsitem
@@ -195,7 +196,10 @@ const saveNewsItem = () => {
 
 <template>
   <form @submit.prevent="saveNewsItem" novalidate>
-    <h1>{{ editNewsitem ? 'Bewerkt artikel' : 'Nieuw artikel' }}</h1>
+    <h1>{{ editNewsitem ? 'Bewerk artikel' : 'Nieuw artikel' }}</h1>
+    <CommentAlert v-if="editNewsitem?.admin_comment"
+      >Opmerking: {{ editNewsitem?.admin_comment }}</CommentAlert
+    >
     <ErrorAlert v-if="serverError.value">{{ serverError.value?.message }}</ErrorAlert>
     <FormField
       :autofocus="true"

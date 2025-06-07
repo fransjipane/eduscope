@@ -1,5 +1,5 @@
 import { myAxios } from '@/instances/myAxios'
-import type { ApiResponse, Newsitem, NewsitemInput } from '@/types'
+import type { ApiResponse, Newsitem, NewsitemInput, UpdateStatus } from '@/types'
 import { toFormData } from 'axios'
 
 const getDrafts = async () => {
@@ -21,6 +21,9 @@ const addDraft = async (payload: NewsitemInput) => {
     },
   })
 }
+const updateStatus = async (payload: UpdateStatus) => {
+  return await myAxios.patch(`/newsitems/${payload.id}`, payload)
+}
 
 const editDraft = async (payload: NewsitemInput) => {
   const formData = toFormData(payload)
@@ -33,4 +36,4 @@ const editDraft = async (payload: NewsitemInput) => {
     },
   })
 }
-export { getDrafts, getDraftById, addDraft, editDraft }
+export { getDrafts, getDraftById, addDraft, editDraft, updateStatus }

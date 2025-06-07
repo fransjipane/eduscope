@@ -16,13 +16,7 @@ const { isAdmin } = storeToRefs(useAuthStore())
 
 <template>
   <Transition name="slide-left-right">
-    <aside
-      v-show="open"
-      class="sidebar"
-      id="sidebar-nav"
-      role="navigation"
-      aria-label="Hoofdnavigatie"
-    >
+    <aside v-show="open" class="sidebar" id="sidebar-nav" aria-label="Hoofdnavigatie">
       <nav>
         <div class="close">
           <button class="menu-button" @click="$emit('close')" aria-label="Navigatie sluiten">

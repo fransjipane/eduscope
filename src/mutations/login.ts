@@ -3,7 +3,6 @@ import type { ServerError } from '@/types'
 import { defineMutation, useMutation, useQueryCache } from '@pinia/colada'
 import type { AxiosError } from 'axios'
 import { ref } from 'vue'
-
 export const useLogin = defineMutation(() => {
   const queryCache = useQueryCache()
   const serverError = ref<ServerError | null>()

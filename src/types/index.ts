@@ -42,7 +42,7 @@ export interface Section {
 
 export interface Newsitem {
   id: number
-  status: 'SENT' | 'DECLINED' | 'DRAFT' | 'READY'
+  status: Status
   writer?: User
   title: string
   sections: Section[]
@@ -64,18 +64,26 @@ export type NewsitemInput = {
   image_alt: string
 }
 
+export type Status = 'DRAFT' | 'DECLINED' | 'READY'
+
 export interface Newsletter {
   id: number
   categories: Category[]
-  status: 'DRAFT' | 'DECLINED' | 'READY'
+  status: Status
   send_at: string
 }
 
 export interface NewsletterInput {
   id?: number
   categories?: number[]
-  status?: 'DRAFT' | 'DECLINED' | 'READY'
+  status?: Status
   send_at?: string
+}
+
+export interface UpdateStatus {
+  id: number
+  status: Status
+  admin_comment?: string
 }
 
 export interface ServerError {
