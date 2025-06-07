@@ -47,6 +47,7 @@ export interface Newsitem {
   title: string
   sections: Section[]
   links?: Link[]
+  category: Category
   updated_at: string
   image_url?: string
   image_alt: string
@@ -54,6 +55,7 @@ export interface Newsitem {
 }
 
 export type NewsitemInput = {
+  id?: number
   title: string
   category_id: number
   sections: Section[]

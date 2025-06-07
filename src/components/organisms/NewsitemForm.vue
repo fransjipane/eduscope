@@ -1,35 +1,47 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, watchEffect } from 'vue'
 import FormField from '../molecules/FormField.vue'
 import SectionField from '../molecules/SectionField.vue'
-import { allowedExtensions, type Link, type NewsitemInput, type Section } from '@/types'
+import {
+  allowedExtensions,
+  type Link,
+  type Newsitem,
+  type NewsitemInput,
+  type Section,
+} from '@/types'
 import LinkField from '../molecules/LinkField.vue'
-import { useDraft } from '@/mutations/newsitem'
+import { useDraft, useEditDraft } from '@/mutations/newsitem'
 import ErrorAlert from '../atoms/ErrorAlert.vue'
 import FileField from '../molecules/FileField.vue'
 import { useCategories } from '@/queries/categories'
 import ErrorLabel from '../atoms/ErrorLabel.vue'
 
+const props = defineProps<{
+  editNewsitem?: Newsitem
+}>()
+
 const { data: categories } = useCategories()
 
+const id = ref(0)
 const title = ref('')
 const selectedCategoryId = ref<number>(0)
 const sections = ref<string[]>([''])
 const links = ref<Link[]>([
   {
     url: '',
-    text: ''
-  }
+    text: '',
+  },
 ])
 const img = ref<File>()
 const imgAlt = ref('')
 const newsItem = computed<NewsitemInput>(() => {
   const mappedSections: Section[] = sections.value.map((section, index) => ({
     order: index + 1,
-    text: section
+    text: section,
   }))
 
   return {
+    id: id.value,
     title: title.value,
     category_id: selectedCategoryId.value,
     sections: mappedSections,
@@ -38,10 +50,21 @@ const newsItem = computed<NewsitemInput>(() => {
     image_alt: imgAlt.value,
   }
 })
+
+watchEffect(() => {
+  if (props.editNewsitem) {
+    id.value = props.editNewsitem.id
+    title.value = props.editNewsitem.title
+    selectedCategoryId.value = props.editNewsitem.category?.id ?? 0
+    sections.value = props.editNewsitem.sections.map((s) => s.text)
+    links.value = props.editNewsitem.links ?? [{ url: '', text: '' }]
+    imgAlt.value = props.editNewsitem.image_alt ?? ''
+  }
+})
+
 const submitted = ref(false)
 const addedSection = ref(false)
 const addedLink = ref(false)
-
 
 const titleError = computed(() => {
   if (!submitted.value) return ''
@@ -62,40 +85,41 @@ const sectionError = computed(() => {
 })
 
 const isValidUrl = (url: string): boolean => {
-  return url.startsWith('http://') || url.startsWith('https://');
-};
+  return url.startsWith('http://') || url.startsWith('https://')
+}
 
 const linkError = computed(() => {
-  if (!submitted.value && !addedLink.value) return '';
+  if (!submitted.value && !addedLink.value) return ''
 
-  const link = newsItem.value.links[0];
+  const link = newsItem.value.links[0]
 
   if (!link?.url && !link?.text) {
-    return 'Voeg minstens één link toe met een URL en weer te geven tekst.';
+    return 'Voeg minstens één link toe met een URL en weer te geven tekst.'
   }
 
   if (!link.url) {
-    return 'De URL ontbreekt. Bijvoorbeeld: https://voorbeeld.com';
+    return 'De URL ontbreekt. Bijvoorbeeld: https://voorbeeld.com'
   }
 
   if (!isValidUrl(link.url)) {
-    return 'De URL moet beginnen met "http://" of "https://".';
+    return 'De URL moet beginnen met "http://" of "https://".'
   }
 
   if (!link.text) {
-    return 'Geef een weer te geven tekst bij de link.';
+    return 'Geef een weer te geven tekst bij de link.'
   }
 
-  return '';
-});
+  return ''
+})
 
 const imgError = computed(() => {
   if (!submitted.value) return ''
+  if (props.editNewsitem) return ''
 
   if (!img.value) return 'Voorzie een afbeelding'
 
   const fileName = img.value.name.toLowerCase()
-  if (!allowedExtensions.some(ext => fileName.endsWith(ext))) {
+  if (!allowedExtensions.some((ext) => fileName.endsWith(ext))) {
     return 'Ongeldige afbeeldingsindeling. Toegestane formaten: jpg, jpeg, png, gif, webp.'
   }
 
@@ -124,31 +148,49 @@ const removeLink = (i: number) => {
 
 const addLink = (i: number) => {
   addedLink.value = true
-  if (links.value[i].url && links.value[i].text && !linkError.value) links.value.push({
-    text: '',
-    url: ''
-  })
+  if (links.value[i].url && links.value[i].text && !linkError.value)
+    links.value.push({
+      text: '',
+      url: '',
+    })
 }
 
-const { mutate: addDraft, serverError } = useDraft()
+const { mutate: addDraft, serverError: addServerError } = useDraft()
+const { mutate: editDraft, serverError: editServerError } = useEditDraft()
 
-
+const serverError = computed(() => addServerError || editServerError)
 
 const saveNewsItem = () => {
   submitted.value = true
-  if (!titleError.value && !sectionError.value && !imgError.value && !imgAltError.value && !linkError.value) {
-    addDraft(newsItem.value);
+  if (
+    !titleError.value &&
+    !sectionError.value &&
+    !imgError.value &&
+    !imgAltError.value &&
+    !linkError.value
+  ) {
+    if (props.editNewsitem?.id) {
+      editDraft(newsItem.value)
+    } else {
+      addDraft(newsItem.value)
+    }
   }
 }
-
 </script>
 
 <template>
   <form @submit.prevent="saveNewsItem" novalidate>
-    <h1>Nieuw artikel</h1>
-    <ErrorAlert v-if="serverError">{{ serverError.message }}</ErrorAlert>
-    <FormField :autofocus="true" id="title" v-model="title" type="text" :required="true" label="Titel"
-      :error="titleError">
+    <h1>{{ editNewsitem ? 'Bewerkt artikel' : 'Nieuw artikel' }}</h1>
+    <ErrorAlert v-if="serverError.value">{{ serverError.value?.message }}</ErrorAlert>
+    <FormField
+      :autofocus="true"
+      id="title"
+      v-model="title"
+      type="text"
+      :required="true"
+      label="Titel"
+      :error="titleError"
+    >
     </FormField>
 
     <div class="input">
@@ -165,27 +207,57 @@ const saveNewsItem = () => {
     </div>
 
     <div class="section" v-for="(section, index) in sections" :key="index">
-      <SectionField id="section" v-model="sections[index]" :required="true" :label="`Sectie ${index + 1}`"
-        :error="sectionError" />
+      <SectionField
+        id="section"
+        v-model="sections[index]"
+        :required="true"
+        :label="`Sectie ${index + 1}`"
+        :error="sectionError"
+      />
       <div class="buttons">
-        <button :disabled="!!sectionError" type="button" @click="addSection(index)">Sectie toevoegen</button>
-        <button :disabled="!!sectionError" type="button" @click="removeSection(index)">Sectie verwijderen</button>
+        <button :disabled="!!sectionError" type="button" @click="addSection(index)">
+          Sectie toevoegen
+        </button>
+        <button :disabled="!!sectionError" type="button" @click="removeSection(index)">
+          Sectie verwijderen
+        </button>
       </div>
     </div>
 
-    <FileField id="img" v-model="img" :required="true" type="file" label="Afbeelding" :error="imgError"></FileField>
+    <FileField
+      id="img"
+      v-model="img"
+      :required="true"
+      type="file"
+      label="Afbeelding"
+      :error="imgError"
+    ></FileField>
 
-    <FormField id="img_alt" v-model="imgAlt" :required="true" type="text" label="Alternatieve tekst afbeelding"
-      :error="imgAltError"></FormField>
+    <FormField
+      id="img_alt"
+      v-model="imgAlt"
+      :required="true"
+      type="text"
+      label="Alternatieve tekst afbeelding"
+      :error="imgAltError"
+    ></FormField>
 
     <div class="link" v-for="(link, index) in links" :key="index">
-      <LinkField v-model="links[index]" :label="`Link ${index + 1}`" :id="`link ${index + 1}`" :required="true"
-        :error="linkError" />
-      <div class=" buttons">
-        <button :disabled="!!linkError" type="button" @click="addLink(index)">Link toevoegen</button>
-        <button :disabled="!!linkError" type="button" @click="removeLink(index)">Link verwijderen</button>
+      <LinkField
+        v-model="links[index]"
+        :label="`Link ${index + 1}`"
+        :id="`link ${index + 1}`"
+        :required="true"
+        :error="linkError"
+      />
+      <div class="buttons">
+        <button :disabled="!!linkError" type="button" @click="addLink(index)">
+          Link toevoegen
+        </button>
+        <button :disabled="!!linkError" type="button" @click="removeLink(index)">
+          Link verwijderen
+        </button>
       </div>
-
     </div>
     <button type="submit">Opslaan</button>
   </form>
@@ -198,7 +270,7 @@ const saveNewsItem = () => {
 
 .buttons {
   display: flex;
-  gap: .3rem;
+  gap: 0.3rem;
 
   button {
     flex: 1;
@@ -207,7 +279,7 @@ const saveNewsItem = () => {
     box-shadow: unset;
 
     &:disabled {
-      opacity: .5;
+      opacity: 0.5;
       text-decoration: line-through;
     }
 
@@ -234,8 +306,7 @@ const saveNewsItem = () => {
   }
 }
 
-
-button[type="submit"] {
+button[type='submit'] {
   width: 100%;
   margin: 1.2rem 0;
 }

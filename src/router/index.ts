@@ -2,65 +2,70 @@ import { useAuth } from '@/composables/auth'
 import { authGuard } from '@/guards/authGuard'
 import { createRouter, createWebHistory } from 'vue-router'
 
-const adminMeta = {requiresAuth: true, role: 'admin'}
-const writerMeta = {requiresAuth: true, role: 'writer'}
+const adminMeta = { requiresAuth: true, role: 'admin' }
+const writerMeta = { requiresAuth: true, role: 'writer' }
 
 const routes = [
-    {
-      path: '/',
-      name: 'home',
-      component: () => import('../views/HomeView.vue'),
-      meta: writerMeta
-    },
-    {
-      path: '/:id',
-      name: 'edit',
-      component: () => import('../views/EditView.vue'),
-      meta: writerMeta,
-      props: true,
-    },
-    {
-      path: '/:id/preview',
-      name: 'preview',
-      component: () => import('../views/PreviewView.vue'),
-      meta: writerMeta,
-      props: true,
-    },
-    {
-      path: '/nieuw',
-      name: 'add',
-      component: () => import('../views/AddView.vue'),
-      meta: writerMeta
-    },
-    {
-      path: '/rubrieken',
-      name: 'categories',
-      component: () => import('../views/CategoriesView.vue'),
-      meta: adminMeta
-    },
-    {
-      path: '/redacteurs',
-      name: 'writers',
-      component: () => import('../views/WritersView.vue'),
-      meta: adminMeta
-    },
-    {
-      path: '/admin',
-      name: 'admin',
-      component: () => import('../views/HomeView.vue'),
-      meta: adminMeta
-    },
-    {
-      path: '/login',
-      name: 'login',
-      component: () => import('../views/LoginView.vue'),
-    },
-    {
-      path: '/unauthorized',
-      name: 'unauthorized',
-      component: () => import('../views/UnauthView.vue'),
-    },
-  ]
+  {
+    path: '/',
+    name: 'home',
+    component: () => import('../views/HomeView.vue'),
+    meta: writerMeta,
+  },
+  {
+    path: '/:id',
+    name: 'edit',
+    component: () => import('../views/EditView.vue'),
+    meta: writerMeta,
+    props: true,
+  },
+  {
+    path: '/:id/preview',
+    name: 'preview',
+    component: () => import('../views/PreviewView.vue'),
+    meta: writerMeta,
+    props: true,
+  },
+  {
+    path: '/nieuw',
+    name: 'add',
+    component: () => import('../views/AddView.vue'),
+    meta: writerMeta,
+  },
+  {
+    path: '/rubrieken',
+    name: 'categories',
+    component: () => import('../views/CategoriesView.vue'),
+    meta: adminMeta,
+  },
+  {
+    path: '/redacteurs',
+    name: 'writers',
+    component: () => import('../views/WritersView.vue'),
+    meta: adminMeta,
+  },
+  {
+    path: '/admin',
+    name: 'admin',
+    component: () => import('../views/HomeView.vue'),
+    meta: adminMeta,
+  },
+  {
+    path: '/login',
+    name: 'login',
+    component: () => import('../views/LoginView.vue'),
+  },
+  {
+    path: '/unauthorized',
+    name: 'unauthorized',
+    component: () => import('../views/UnauthView.vue'),
+  },
+  {
+    path: '/:pathMatch(.*)*',
+    name: 'notFound',
+    component: () => import('../views/NotFound.vue'),
+  },
+]
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -74,14 +79,12 @@ router.beforeEach(async (to) => {
     hasFetchedSession.value = true
     try {
       await refresh()
-    }
-    catch {
-      loginServerError.value = {status: 500, message: 'Er is iets foutgelopen'}
+    } catch {
+      loginServerError.value = { status: 500, message: 'Er is iets foutgelopen' }
     }
   }
 
   return authGuard(to)
 })
-
 
 export default router
