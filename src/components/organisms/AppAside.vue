@@ -4,6 +4,9 @@ import IconPen from '../icons/IconPen.vue'
 import IconPlus from '../icons/IconPlus.vue'
 import { useAuthStore } from '@/stores/authStore.ts'
 import { storeToRefs } from 'pinia'
+import TagIcon from '@/components/icons/TagIcon.vue'
+import WriterIcon from '@/components/icons/WriterIcon.vue'
+import LetterIcon from '@/components/icons/LetterIcon.vue'
 
 defineProps<{
   open: boolean
@@ -40,19 +43,19 @@ const { isAdmin } = storeToRefs(useAuthStore())
           </li>
           <li v-if="isAdmin">
             <router-link :to="{ name: 'categories' }" @click="$emit('close')">
-              <IconPlus class="nav-icon" />
+              <TagIcon class="nav-icon" />
               <span>Rubrieken</span>
             </router-link>
           </li>
           <li v-if="isAdmin">
             <router-link :to="{ name: 'writers' }" @click="$emit('close')">
-              <IconPlus class="nav-icon" />
+              <WriterIcon class="nav-icon" />
               <span>Redacteurs</span>
             </router-link>
           </li>
           <li v-if="isAdmin">
             <router-link :to="{ name: 'newsletters' }" @click="$emit('close')">
-              <IconPlus class="nav-icon" />
+              <LetterIcon class="nav-icon" />
               <span>Nieuwsbrieven</span>
             </router-link>
           </li>

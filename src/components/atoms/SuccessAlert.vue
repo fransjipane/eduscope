@@ -1,7 +1,9 @@
 <script lang="ts" setup>
-import { onMounted, useTemplateRef } from 'vue'
+import { onMounted, ref, useTemplateRef } from 'vue'
+import IconCross from '@/components/icons/IconCross.vue'
 
 const alertRef = useTemplateRef('alertRef')
+
 onMounted(() => {
   if (alertRef.value) {
     alertRef.value.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -16,6 +18,9 @@ onMounted(() => {
     <p>
       <slot></slot>
     </p>
+    <button type="button" aria-label="Sluiten">
+      <span class="visually-hidden">Sluiten</span><IconCross class="cross" />
+    </button>
   </div>
 </template>
 
@@ -25,5 +30,21 @@ onMounted(() => {
   margin-bottom: 1rem;
   background-color: var(--succes-background);
   color: var(--succes-text);
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cross {
+  color: var(--color-text-black);
+  width: 2rem;
+  height: auto;
+}
+
+button,
+button:hover {
+  background-color: transparent;
+  padding: 0;
 }
 </style>
