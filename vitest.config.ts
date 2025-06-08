@@ -10,8 +10,8 @@ export default mergeConfig(
       exclude: [...configDefaults.exclude, 'e2e/**'],
       root: fileURLToPath(new URL('./', import.meta.url)),
       coverage: {
-        provider: 'v8',
-        reporter: 'cobertura',
+        provider: 'istanbul',
+        reporter: ['cobertura', 'html', 'json', 'text'],
       },
     },
   }),
