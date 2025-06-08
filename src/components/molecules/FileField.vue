@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import type { InputTypeHTMLAttribute } from 'vue';
-import ErrorLabel from '../atoms/ErrorLabel.vue';
+import type { InputTypeHTMLAttribute } from 'vue'
+import ErrorLabel from '../atoms/ErrorLabel.vue'
 
 defineProps<{
-  id: string,
-  label: string,
-  error: string,
-  type: InputTypeHTMLAttribute,
+  id: string
+  label: string
+  error: string
+  type: InputTypeHTMLAttribute
   required: boolean
 }>()
 
@@ -18,7 +18,6 @@ function onChange(e: Event) {
     emit('update:modelValue', file)
   }
 }
-
 </script>
 
 <template>
@@ -27,10 +26,8 @@ function onChange(e: Event) {
       <span class="field-label">{{ label }}</span>
       <ErrorLabel class="field-error" v-if="error">{{ error }}</ErrorLabel>
     </label>
-    <input @change="onChange($event)" :type="type" :id="id" :required="required">
+    <input @change="onChange($event)" :type="type" :id="id" :required="required" />
   </div>
-
-
 </template>
 
 <style lang="scss" scoped>
@@ -38,7 +35,7 @@ function onChange(e: Event) {
   display: flex;
   flex-direction: column;
   width: 100%;
-  gap: .5rem;
+  gap: 0.5rem;
   margin-bottom: 1rem;
 }
 
@@ -47,7 +44,7 @@ function onChange(e: Event) {
 }
 
 .field-error {
-  font-size: .9rem;
+  font-size: 0.9rem;
 }
 
 span {

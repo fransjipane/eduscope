@@ -2,7 +2,9 @@
   <footer>
     <h2>Eduscope</h2>
     <p>&copy; Remco Minner, All rights reserved</p>
-    <a href="https://www.odisee.be/campussen/technologiecampus-gent">Odisee technologiecampus Gent</a>
+    <a href="https://www.odisee.be/campussen/technologiecampus-gent"
+      >Odisee technologiecampus Gent</a
+    >
   </footer>
 </template>
 

@@ -4,7 +4,7 @@ import { storeToRefs } from 'pinia'
 import type { RouteLocation } from 'vue-router'
 
 export async function authGuard(to: RouteLocation) {
-  const {isAuthenticated, isAdmin} = storeToRefs(useAuthStore())
+  const { isAuthenticated, isAdmin } = storeToRefs(useAuthStore())
 
   if (to.meta.requiresAuth && !isAuthenticated.value) {
     return { name: 'login' }

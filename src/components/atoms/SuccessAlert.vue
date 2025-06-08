@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { onMounted, ref, useTemplateRef } from 'vue'
+import { onMounted, useTemplateRef } from 'vue'
 import IconCross from '@/components/icons/IconCross.vue'
 
 const alertRef = useTemplateRef('alertRef')

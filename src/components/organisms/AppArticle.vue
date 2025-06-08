@@ -1,15 +1,11 @@
 <script lang="ts" setup>
-import IconClock from '@/components/icons/IconClock.vue';
-import type { Newsitem } from '@/types';
-import TimeAgo from '../atoms/TimeAgo.vue';
-
+import IconClock from '@/components/icons/IconClock.vue'
+import type { Newsitem } from '@/types'
+import TimeAgo from '../atoms/TimeAgo.vue'
 
 defineProps<{
   newsitem?: Newsitem
 }>()
-
-
-
 </script>
 
 <template>
@@ -17,8 +13,11 @@ defineProps<{
     <div class="content">
       <h1>{{ newsitem.title }}</h1>
       <div class="info">
-        <div class="author"><span class="author-label">{{ newsitem.writer?.first_name + " " +
-          newsitem.writer?.last_name }}</span></div>
+        <div class="author">
+          <span class="author-label">{{
+            newsitem.writer?.first_name + ' ' + newsitem.writer?.last_name
+          }}</span>
+        </div>
         <div class="posted">
           <IconClock class="clock-icon" /><time ::datetime="newsitem.updated_at">
             <TimeAgo :time="newsitem.updated_at"></TimeAgo>
@@ -28,7 +27,8 @@ defineProps<{
       <figure>
         <img
           src="https://images.pexels.com/photos/1106468/pexels-photo-1106468.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-          :alt="newsitem.image_alt">
+          :alt="newsitem.image_alt"
+        />
       </figure>
       <p v-for="section in newsitem.sections" :key="section.order">
         {{ section.text }}
@@ -75,11 +75,11 @@ img {
 }
 
 figure {
-  margin: 0 0 .5rem 0;
+  margin: 0 0 0.5rem 0;
 }
 
 p {
-  margin: .5rem 0;
+  margin: 0.5rem 0;
   line-height: 1.5rem;
   order: 4;
 }
@@ -95,9 +95,8 @@ article {
     flex-direction: column;
     padding-bottom: 1rem;
 
-
     .info {
-      margin: .5rem 0;
+      margin: 0.5rem 0;
       order: 3;
 
       .author-label {
@@ -118,13 +117,12 @@ article {
 
     ul {
       list-style-type: disc;
-      padding: .5rem 0 .5rem 1.5rem;
+      padding: 0.5rem 0 0.5rem 1.5rem;
     }
   }
 }
 
 @media (min-width: 50rem) {
-
   article {
     display: grid;
     grid-template-columns: 1fr 15rem;
