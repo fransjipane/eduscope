@@ -1,6 +1,7 @@
 <template>
   <div v-if="model" class="input-group">
-    <label class="field-label" :for="id"><span class="field-label"></span>
+    <label class="field-label" :for="id"
+      ><span class="field-label"></span>
       {{ label }}
       <ErrorLabel class="field-error" v-if="error">{{ error }}</ErrorLabel>
     </label>
@@ -20,13 +21,13 @@
 </template>
 
 <script setup lang="ts">
-import type { Link } from '@/types';
-import ErrorLabel from '../atoms/ErrorLabel.vue';
+import type { Link } from '@/types'
+import ErrorLabel from '../atoms/ErrorLabel.vue'
 
 defineProps<{
-  id: string,
-  label: string,
-  error: string,
+  id: string
+  label: string
+  error: string
   required: boolean
 }>()
 
@@ -36,13 +37,13 @@ const model = defineModel<Link>()
 <style lang="scss" scoped>
 .input-group {
   width: 100%;
-  gap: .5rem;
+  gap: 0.5rem;
   margin: 1rem 0;
 
   .inputs {
     display: flex;
     flex-direction: row;
-    gap: .5rem;
+    gap: 0.5rem;
     width: 100%;
 
     .input {
@@ -56,7 +57,7 @@ const model = defineModel<Link>()
 }
 
 .field-error {
-  font-size: .9rem;
+  font-size: 0.9rem;
 }
 
 span {

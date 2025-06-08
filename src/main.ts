@@ -9,11 +9,11 @@ import { PiniaColada } from '@pinia/colada'
 
 const app = createApp(App)
 app.directive('ellipsis', {
-    mounted(el: HTMLElement, bindings: DirectiveBinding<{ length: number; symbol: string }>) {
-        if (el.innerText.length > bindings.value.length) {
-          el.innerText = el.innerText.substring(0, bindings.value.length) + bindings.value.symbol
-        }
+  mounted(el: HTMLElement, bindings: DirectiveBinding<{ length: number; symbol: string }>) {
+    if (el.innerText.length > bindings.value.length) {
+      el.innerText = el.innerText.substring(0, bindings.value.length) + bindings.value.symbol
     }
+  },
 })
 
 app.use(createPinia())
