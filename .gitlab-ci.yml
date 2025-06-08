@@ -30,7 +30,7 @@ vitest:
         reports:
           coverage_report:
             coverage_format: cobertura  # or jacoco
-            path: coverage/coverage.xml
+            path: coverage/cobertura-coverage.xml
 plesk:
   stage: deploy
   only:
