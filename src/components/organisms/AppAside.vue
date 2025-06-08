@@ -1,58 +1,71 @@
 <script lang="ts" setup>
-import LeftArrow from '@/components/icons/LeftArrow.vue';
-import IconPen from '../icons/IconPen.vue';
-import IconPlus from '../icons/IconPlus.vue';
+import LeftArrow from '@/components/icons/LeftArrow.vue'
+import IconPen from '../icons/IconPen.vue'
+import IconPlus from '../icons/IconPlus.vue'
+import { useAuthStore } from '@/stores/authStore.ts'
+import { storeToRefs } from 'pinia'
 
-  defineProps<{
-    open: boolean,
-  }>()
+defineProps<{
+  open: boolean
+}>()
 
-  defineEmits(['close'])
+defineEmits(['close'])
+
+const { isAdmin } = storeToRefs(useAuthStore())
 </script>
 
 <template>
   <Transition name="slide-left-right">
-  <aside
-    v-show="open"
-    class="sidebar"
-    id="sidebar-nav"
-    role="navigation"
-    aria-label="Hoofdnavigatie"
-  >
-    <nav>
-      <div class="close">
-        <button class="menu-button"
-          @click="$emit('close')"
-          aria-label="Navigatie sluiten"
-        >
-          <span class="visually-hidden">Sluiten</span>
-          <LeftArrow/>
-        </button>
-      </div>
-      <ul>
-      <li>
-        <router-link :to="{name: 'home'}" @click="$emit('close')">
-          <IconPen class="nav-icon"/>
-          <span>Concepten</span>
-        </router-link>
-      </li>
-      <li>
-        <router-link :to="{name: 'add'}" @click="$emit('close')">
-          <IconPlus class="nav-icon"/>
-          <span>Nieuw concept</span>
-        </router-link>
-      </li>
-      </ul>
-    </nav>
-  </aside>
+    <aside v-show="open" class="sidebar" id="sidebar-nav" aria-label="Hoofdnavigatie">
+      <nav>
+        <div class="close">
+          <button class="menu-button" @click="$emit('close')" aria-label="Navigatie sluiten">
+            <span class="visually-hidden">Sluiten</span>
+            <LeftArrow />
+          </button>
+        </div>
+        <h2>beheer</h2>
+        <ul>
+          <li>
+            <router-link :to="{ name: 'home' }" @click="$emit('close')">
+              <IconPen class="nav-icon" />
+              <span>Concepten</span>
+            </router-link>
+          </li>
+          <li>
+            <router-link :to="{ name: 'add' }" @click="$emit('close')">
+              <IconPlus class="nav-icon" />
+              <span>Nieuw concept</span>
+            </router-link>
+          </li>
+          <li v-if="isAdmin">
+            <router-link :to="{ name: 'categories' }" @click="$emit('close')">
+              <IconPlus class="nav-icon" />
+              <span>Rubrieken</span>
+            </router-link>
+          </li>
+          <li v-if="isAdmin">
+            <router-link :to="{ name: 'writers' }" @click="$emit('close')">
+              <IconPlus class="nav-icon" />
+              <span>Redacteurs</span>
+            </router-link>
+          </li>
+          <li v-if="isAdmin">
+            <router-link :to="{ name: 'newsletters' }" @click="$emit('close')">
+              <IconPlus class="nav-icon" />
+              <span>Nieuwsbrieven</span>
+            </router-link>
+          </li>
+        </ul>
+      </nav>
+    </aside>
   </Transition>
   <Transition name="fade">
-  <span v-if="open" class="backdrop"></span>
+    <span v-if="open" @click="$emit('close')" class="backdrop"></span>
   </Transition>
 </template>
 
 <style scoped lang="scss">
-
 .sidebar {
   display: block;
   position: fixed;
@@ -65,33 +78,43 @@ import IconPlus from '../icons/IconPlus.vue';
   right: 0;
   background-color: var(--color-background);
   padding: var(--container-padding);
+  border-right: var(--border-grey-thin);
+
+  h2 {
+    color: var(--color-text-black);
+    text-transform: uppercase;
+    font-weight: 600;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
 
   .close {
     margin-bottom: 1rem;
   }
 
   li {
-    margin-bottom: .75rem;
+    margin-bottom: 0.75rem;
 
     a {
       display: flex;
       align-items: center;
-      padding: .75rem 1rem;
+      padding: 0.75rem 1rem;
       font-weight: 600;
       border: 2px solid var(--color-primary);
 
       &.router-link-active:not(.button) {
-      border-color: var(--color-accent);
-      background-color: var(--color-accent);
+        border-color: var(--color-accent);
+        background-color: var(--color-accent);
 
-      span, .nav-icon {
-        color: var(--color-background);
-      }
+        span,
+        .nav-icon {
+          color: var(--color-background);
+        }
 
-      &:hover {
-        background-color: var(--color-accent-focus);
+        &:hover {
+          background-color: var(--color-accent-focus);
+        }
       }
-  }
 
       &:hover {
         background-color: var(--color-background-tint);
@@ -112,6 +135,23 @@ import IconPlus from '../icons/IconPlus.vue';
   }
 }
 
+@media (min-width: 60rem) {
+  .sidebar {
+    display: block !important;
+    position: static;
+    width: 100%;
+    padding-top: 0;
+
+    .close {
+      display: none;
+    }
+  }
+
+  .backdrop {
+    display: none;
+  }
+}
+
 .backdrop {
   content: '';
   position: fixed;
@@ -119,7 +159,7 @@ import IconPlus from '../icons/IconPlus.vue';
   height: 100vh;
   width: 100vw;
   background: #000000;
-  opacity: .4;
+  opacity: 0.4;
 }
 
 // Transition

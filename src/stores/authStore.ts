@@ -1,18 +1,18 @@
-import type { User } from '@/types'
-import { useQueryCache } from '@pinia/colada'
 import { defineStore } from 'pinia'
-import {  computed } from 'vue'
+import { computed, ref } from 'vue'
+import { useAuth } from '@/composables/auth.ts'
 
 export const useAuthStore = defineStore('auth', () => {
-  const queryCache = useQueryCache()
-  const user = computed(() => queryCache.getQueryData<User>(['user']))
+  const { data: user } = useAuth()
 
+  const hasFetchedSession = ref(false)
   const isAuthenticated = computed(() => !!user.value)
   const isAdmin = computed(() => user.value?.role === 'admin')
 
   return {
     user,
     isAuthenticated,
-    isAdmin
+    hasFetchedSession,
+    isAdmin,
   }
 })
