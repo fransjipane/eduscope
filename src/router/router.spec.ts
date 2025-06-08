@@ -1,5 +1,5 @@
-import { describe, expect, test } from 'vitest'
 import router from './index'
+import { describe, test, expect } from 'vitest'
 
 describe('page title', () => {
   test('every route has a title value', () =>

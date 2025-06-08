@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import ErrorLabel from '../atoms/ErrorLabel.vue';
+import ErrorLabel from '../atoms/ErrorLabel.vue'
 
 defineProps<{
-  id: string,
-  label: string,
-  error: string,
+  id: string
+  label: string
+  error: string
   required: boolean
 }>()
 
@@ -19,8 +19,6 @@ const model = defineModel<string>()
     </label>
     <textarea v-model="model" :id="id" :required="required" rows="8"></textarea>
   </div>
-
-
 </template>
 
 <style lang="scss" scoped>
@@ -28,7 +26,7 @@ const model = defineModel<string>()
   display: flex;
   flex-direction: column;
   width: 100%;
-  gap: .5rem;
+  gap: 0.5rem;
   margin-bottom: 1rem;
 }
 
@@ -37,7 +35,7 @@ const model = defineModel<string>()
 }
 
 .field-error {
-  font-size: .9rem;
+  font-size: 0.9rem;
 }
 
 span {

@@ -1,5 +1,5 @@
-import { myAxios } from "@/instances/myAxios";
-import type { ApiResponse, Category, CategoryInput } from "@/types";
+import { myAxios } from '@/instances/myAxios'
+import type { ApiResponse, Category, CategoryInput } from '@/types'
 
 const getCategories = async () => {
   return await myAxios.get<ApiResponse<Category[]>>('/categories')
@@ -17,6 +17,4 @@ const deleteCategory = async (id: number) => {
   return await myAxios.delete(`/categories/${id}`)
 }
 
-
-
-export {getCategories, updateCategory, addCategory, deleteCategory}
+export { getCategories, updateCategory, addCategory, deleteCategory }

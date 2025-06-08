@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import AppHeader from '@/components/organisms/AppHeader.vue'
-import AppAside from '@/components/organisms/AppAside.vue';
-import { ref } from 'vue';
-import AppFooter from './components/organisms/AppFooter.vue';
+import AppAside from '@/components/organisms/AppAside.vue'
+import { ref } from 'vue'
+import AppFooter from './components/organisms/AppFooter.vue'
 
 const isAsideOpen = ref(false)
 </script>
