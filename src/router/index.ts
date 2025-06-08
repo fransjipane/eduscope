@@ -1,7 +1,5 @@
-import { useAuth } from '@/composables/auth'
 import { authGuard } from '@/guards/authGuard'
 import { createRouter, createWebHistory } from 'vue-router'
-import { storeToRefs } from 'pinia'
 import { useAuthStore } from '@/stores/authStore.ts'
 
 const adminMeta = { requiresAuth: true, role: 'admin' }
