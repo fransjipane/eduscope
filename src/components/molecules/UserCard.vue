@@ -1,25 +1,24 @@
 <template>
   <li>
-    <ErrorAlert v-if="serverError.message">{{ serverError.message }}</ErrorAlert>
+    <ErrorAlert v-if="serverError">{{ serverError }}</ErrorAlert>
     <div class="content">
-      <h3>{{ user.first_name + " " + user.last_name }}</h3>
+      <h3>{{ user.first_name + ' ' + user.last_name }}</h3>
       <button v-if="promote" @click="promoteWriter(user.id)">Promoveer</button>
     </div>
   </li>
 </template>
 
 <script setup lang="ts">
-import type { User } from '@/types';
-import ErrorAlert from '../atoms/ErrorAlert.vue';
-import { usePromoteWriter } from '@/mutations/users';
+import type { User } from '@/types'
+import ErrorAlert from '../atoms/ErrorAlert.vue'
+import { usePromoteWriter } from '@/mutations/users'
 
 defineProps<{
-  user: User,
+  user: User
   promote: boolean
 }>()
 
 const { mutate: promoteWriter, serverError } = usePromoteWriter()
-
 </script>
 
 <style lang="scss" scoped>

@@ -8,8 +8,6 @@ import { useAuthStore } from '@/stores/authStore.ts'
 import { computed, ref } from 'vue'
 import SectionField from '@/components/molecules/SectionField.vue'
 import { useUpdateStatus } from '@/mutations/newsitem.ts'
-import ErrorAlert from '@/components/atoms/ErrorAlert.vue'
-import SuccessAlert from '@/components/atoms/SuccessAlert.vue'
 import ErrorLabel from '@/components/atoms/ErrorLabel.vue'
 
 const props = defineProps<{
