@@ -1,13 +1,11 @@
 <script setup lang="ts">
 import FormField from '@/components/molecules/FormField.vue'
 import AppStatus from '@/components/atoms/AppStatus.vue'
-import ErrorAlert from '@/components/atoms/ErrorAlert.vue'
 import CategoryForm from '@/components/molecules/CategoryForm.vue'
 import { getPreview } from '@/api/newsletters.ts'
 import type { Newsletter } from '@/types'
 import { useUpdateNewsletter } from '@/mutations/newsletters.ts'
 import { ref } from 'vue'
-import SuccessAlert from '@/components/atoms/SuccessAlert.vue'
 
 const props = defineProps<{
   newsletter: Newsletter
@@ -41,21 +39,13 @@ const update = () => {
   })
 }
 
+const loading = ref(false)
 const sendPreview = () => {
+  const loading = ref(true)
   getPreview(props.newsletter.id.toString())
-    .then(() => {
-      successMessage.value = {
-        id: props.newsletter.id,
-        message: 'Voorbeeld succesvol verzonden',
-      }
-    })
-    .catch((e) => {
-      console.error(e)
-      serverError.value = {
-        id: props.newsletter.id,
-        message: 'Fout bij het versturen van een voorbeeld',
-      }
-    })
+    .then(() => (successMessage.value = 'Voorbeeld succesvol verzonden'))
+    .catch(() => (serverError.value = 'Fout bij het versturen van een voorbeeld'))
+    .finally(() => (loading.value = false))
 }
 </script>
 
@@ -63,12 +53,6 @@ const sendPreview = () => {
   <li>
     <AppStatus :status="newsletter.status" />
     <h2>{{ `Nieuwsbrief #${newsletter.id}` }}</h2>
-    <ErrorAlert v-if="serverError.message && serverError.id === newsletter.id">{{
-      serverError
-    }}</ErrorAlert>
-    <SuccessAlert v-if="successMessage.message && successMessage.id === newsletter.id">{{
-      successMessage.message
-    }}</SuccessAlert>
     <form @submit.prevent="update" novalidate>
       <FormField
         id="send_at"
@@ -89,7 +73,9 @@ const sendPreview = () => {
       <button @click="toggleStatus" type="button">
         {{ newsletter.status === 'READY' ? 'Weigeren' : 'Goedkeuren' }}
       </button>
-      <button @click="sendPreview" type="button">Verstuur voorbeeld</button>
+      <button :disabled="loading" @click="sendPreview" type="button">
+        {{ loading ? 'Even geduld...' : 'Verstuur voorbeeld' }}
+      </button>
     </div>
   </li>
 </template>

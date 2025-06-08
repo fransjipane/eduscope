@@ -6,7 +6,7 @@ import { useAuth } from '@/composables/auth'
 import router from '@/router'
 import ErrorAlert from '../atoms/ErrorAlert.vue'
 
-const { login, loginServerError, status } = useAuth()
+const { login, loginServerError, status, loginLoading } = useAuth()
 
 const email = ref('')
 const password = ref('')
@@ -77,7 +77,9 @@ const tryLogin = () => {
       label="Wachtwoord"
       :error="passwordError"
     ></FormField>
-    <button type="submit">Aanmelden</button>
+    <button :disabled="loginLoading" type="submit">
+      {{ loginLoading ? 'Even geduld...' : 'Aanmelden' }}
+    </button>
   </form>
 </template>
 
@@ -91,7 +93,7 @@ form {
   width: 100%;
   padding: 1.2rem;
   margin: auto 0;
-  box-shadow: 0px 10px 15px 0px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 10px 15px 0 rgba(0, 0, 0, 0.35);
   border-radius: 10px;
 
   h1 {

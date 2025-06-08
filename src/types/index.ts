@@ -10,7 +10,7 @@ export type ApiResponse<T> = {
   data: T
 }
 
-export interface ErrorResponse {
+export interface MessageResponse {
   response: {
     data: {
       message: string

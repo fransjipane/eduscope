@@ -17,7 +17,7 @@ const props = defineProps<{
 }>()
 
 const { isAdmin } = useAuthStore()
-const { mutate: updateStatus, serverError, succesMessage } = useUpdateStatus()
+const { mutate: updateStatus } = useUpdateStatus()
 
 const comment = ref('')
 const status = ref<Status>(props.draft.status)
@@ -51,8 +51,6 @@ const handleUpdate = () => {
       </div>
     </div>
     <form @submit.prevent="handleUpdate" v-if="isAdmin" novalidate>
-      <ErrorAlert v-if="serverError.id === draft.id">{{ serverError.message }}</ErrorAlert>
-      <SuccessAlert v-if="succesMessage.id === draft.id">{{ succesMessage.message }}</SuccessAlert>
       <div class="status-field">
         <label for="status">
           <span class="field-label">Status</span>

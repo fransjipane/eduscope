@@ -16,6 +16,7 @@ import FileField from '../molecules/FileField.vue'
 import { useCategories } from '@/queries/categories'
 import ErrorLabel from '../atoms/ErrorLabel.vue'
 import CommentAlert from '@/components/atoms/CommentAlert.vue'
+import SuccessAlert from '@/components/atoms/SuccessAlert.vue'
 
 const props = defineProps<{
   editNewsitem?: Newsitem
@@ -171,10 +172,18 @@ const addLink = (i: number) => {
     })
 }
 
-const { mutate: addDraft, serverError: addServerError } = useDraft()
-const { mutate: editDraft, serverError: editServerError } = useEditDraft()
-
-const serverError = computed(() => addServerError || editServerError)
+const {
+  mutate: addDraft,
+  serverError: addServerError,
+  successMessage: addSuccessMessage,
+  isLoading: addLoading,
+} = useDraft()
+const {
+  mutate: editDraft,
+  serverError: editServerError,
+  successMessage: editSuccessMessage,
+  isLoading: editLoading,
+} = useEditDraft()
 
 const saveNewsItem = () => {
   submitted.value = true
@@ -200,7 +209,10 @@ const saveNewsItem = () => {
     <CommentAlert v-if="editNewsitem?.admin_comment"
       >Opmerking: {{ editNewsitem?.admin_comment }}</CommentAlert
     >
-    <ErrorAlert v-if="serverError.value">{{ serverError.value?.message }}</ErrorAlert>
+    <ErrorAlert v-else-if="editServerError">{{ editServerError }}</ErrorAlert>
+    <ErrorAlert v-if="addServerError">{{ addServerError }}</ErrorAlert>
+    <SuccessAlert v-else-if="editSuccessMessage">{{ editSuccessMessage }}</SuccessAlert>
+    <SuccessAlert v-if="addSuccessMessage">{{ addSuccessMessage }}</SuccessAlert>
     <FormField
       :autofocus="true"
       id="title"
@@ -278,7 +290,9 @@ const saveNewsItem = () => {
         </button>
       </div>
     </div>
-    <button type="submit">Opslaan</button>
+    <button :disabled="addLoading || editLoading" type="submit">
+      {{ addLoading || editLoading ? 'Even geduld...' : 'Opslaan' }}
+    </button>
   </form>
 </template>
 

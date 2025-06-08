@@ -10,7 +10,7 @@ const getAdmins = async () => {
 }
 
 const promoteWriter = async (id: number) => {
-  return await myAxios.patch<ApiResponse<User[]>>(`/writers/${id}`)
+  return await myAxios.patch(`/writers/${id}`)
 }
 
 const inviteWriter = async (email: string) => {

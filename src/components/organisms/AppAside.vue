@@ -35,7 +35,7 @@ const { isAdmin } = storeToRefs(useAuthStore())
           <li>
             <router-link :to="{ name: 'add' }" @click="$emit('close')">
               <IconPlus class="nav-icon" />
-              <span>Nieuw artikel</span>
+              <span>Nieuw concept</span>
             </router-link>
           </li>
           <li v-if="isAdmin">

@@ -1,82 +1,82 @@
 import { addDraft, editDraft, updateStatus } from '@/api/newsitems'
-import type { AxiosError } from 'axios'
-import type { NewsitemInput, ServerError, UpdateStatus } from '@/types'
+import type { MessageResponse, NewsitemInput, UpdateStatus } from '@/types'
 import { defineMutation, useMutation, useQueryCache } from '@pinia/colada'
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 
 export const useDraft = defineMutation(() => {
-  const serverError = ref<ServerError | null>()
+  const serverError = ref('')
+  const successMessage = ref('')
   const router = useRouter()
   const queryCache = useQueryCache()
 
   const mutation = useMutation({
     mutation: (payload: NewsitemInput) => addDraft(payload),
 
-    async onError(AxiosError: AxiosError) {
-      serverError.value = {
-        status: AxiosError.status as number,
-        message: AxiosError.message,
-      }
+    onError(error: MessageResponse) {
+      serverError.value = error.response.data.message
+      successMessage.value = ''
     },
 
-    async onSuccess() {
-      serverError.value = null
+    async onSuccess(data) {
+      successMessage.value = data.data.message
+      serverError.value = ''
       queryCache.invalidateQueries({ key: ['drafts'], active: null })
       await router.push({ name: 'home' })
     },
   })
 
-  return { ...mutation, serverError }
+  return { ...mutation, serverError, successMessage }
 })
 
 export const useEditDraft = defineMutation(() => {
-  const serverError = ref<ServerError | null>()
   const router = useRouter()
   const queryCache = useQueryCache()
+  const serverError = ref('')
+  const successMessage = ref('')
 
   const mutation = useMutation({
-    mutation: (payload: NewsitemInput) => editDraft(payload),
-
-    async onError(AxiosError: AxiosError) {
-      serverError.value = {
-        status: AxiosError.status as number,
-        message: AxiosError.message,
-      }
+    mutation: async (payload: NewsitemInput) => {
+      return await editDraft(payload)
     },
 
-    async onSuccess() {
-      serverError.value = null
+    onError(error: MessageResponse) {
+      serverError.value = error.response.data.message
+      successMessage.value = ''
+    },
+
+    async onSuccess(data) {
+      successMessage.value = data.data.message
+      serverError.value = ''
       queryCache.invalidateQueries({ key: ['drafts'], active: null })
       await router.push({ name: 'home' })
     },
   })
 
-  return { ...mutation, serverError }
+  return { ...mutation, serverError, successMessage }
 })
 
 export const useUpdateStatus = defineMutation(() => {
-  const serverError = ref({ id: 0, message: '' })
-  const succesMessage = ref({ id: 0, message: '' })
+  const serverError = ref('')
+  const successMessage = ref('')
   const queryCache = useQueryCache()
 
   const mutation = useMutation({
     mutation: async (payload: UpdateStatus) => {
-      await updateStatus(payload)
-      return payload
+      return await updateStatus(payload)
     },
 
-    async onError(payload: UpdateStatus) {
-      serverError.value = { id: payload.id, message: 'Er is een fout opgetreden' }
-      succesMessage.value = { id: 0, message: '' }
+    onError(error: MessageResponse) {
+      serverError.value = error.response.data.message
+      successMessage.value = ''
     },
 
-    async onSuccess(payload: UpdateStatus) {
-      serverError.value = { id: 0, message: '' }
-      succesMessage.value = { id: payload.id, message: 'De status is succesvol bijgewerkt' }
+    onSuccess(data) {
+      successMessage.value = data.data.message
+      serverError.value = ''
       queryCache.invalidateQueries({ key: ['drafts'], active: null })
     },
   })
 
-  return { ...mutation, serverError, succesMessage }
+  return { ...mutation, serverError, successMessage }
 })

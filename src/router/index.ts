@@ -1,6 +1,8 @@
 import { useAuth } from '@/composables/auth'
 import { authGuard } from '@/guards/authGuard'
 import { createRouter, createWebHistory } from 'vue-router'
+import { storeToRefs } from 'pinia'
+import { useAuthStore } from '@/stores/authStore.ts'
 
 const adminMeta = { requiresAuth: true, role: 'admin' }
 const writerMeta = { requiresAuth: true, role: 'writer' }
@@ -79,7 +81,8 @@ const router = createRouter({
 })
 
 router.beforeEach(async (to) => {
-  const { refresh, hasFetchedSession, loginServerError } = useAuth()
+  const { refresh, loginServerError } = useAuth()
+  const { hasFetchedSession } = storeToRefs(useAuthStore())
 
   if (!hasFetchedSession.value && to.name !== 'login') {
     hasFetchedSession.value = true

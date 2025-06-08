@@ -1,25 +1,26 @@
 import { inviteWriter, promoteWriter } from '@/api/users'
-import type { ErrorResponse, ServerError } from '@/types'
+import type { MessageResponse } from '@/types'
 import { useQueryCache, useMutation, defineMutation } from '@pinia/colada'
-import { type AxiosError } from 'axios'
 import { ref } from 'vue'
 
 export const usePromoteWriter = defineMutation(() => {
-  const serverError = ref<ServerError>({ status: 0, message: '' })
+  const serverError = ref('')
+  const successMessage = ref('')
   const queryCache = useQueryCache()
 
   const mutation = useMutation({
     mutation: async (id: number) => {
-      await promoteWriter(id)
-      return id as number
+      return await promoteWriter(id)
     },
 
-    onError(error: AxiosError) {
-      serverError.value.status = error.status as number
-      serverError.value.message = error.message
+    onError(error: MessageResponse) {
+      serverError.value = error.response.data.message
+      successMessage.value = ''
     },
 
-    onSuccess() {
+    onSuccess(data) {
+      successMessage.value = data.data.message
+      serverError.value = ''
       queryCache.invalidateQueries({ key: ['writers'], active: null })
       queryCache.invalidateQueries({ key: ['admins'], active: null })
     },
@@ -34,21 +35,17 @@ export const useInviteWriter = defineMutation(() => {
 
   const mutation = useMutation({
     mutation: async (email: string) => {
-      await inviteWriter(email)
-      return email
+      return await inviteWriter(email)
     },
 
-    onError(error: ErrorResponse, email: string) {
+    onError(error: MessageResponse) {
       serverError.value = error.response.data.message
-
-      if (error.response.data.message === 'The email has already been taken.')
-        serverError.value = `Er is al een uitnodiging verzonden naar ${email}`
-      if (error.response.data.message === 'The email field must be a valid email address.')
-        serverError.value = `${email} is geen geldige e-mail.`
+      successMessage.value = ''
     },
 
-    onSuccess(email: string) {
-      successMessage.value = `Er is een uitnodiging verzonden naar ${email}`
+    onSuccess(data) {
+      successMessage.value = data.data.message
+      serverError.value = ''
     },
   })
 

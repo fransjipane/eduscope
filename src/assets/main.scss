@@ -16,6 +16,7 @@ h1 {
   font-weight: 500;
   margin-bottom: 1rem;
   font-size: clamp(1.5rem, 4vw, 1.9rem);
+  outline: none;
 }
 
 .skiplink {
@@ -143,6 +144,15 @@ button:not(.menu-button),
   &:hover {
     background-color: var(--color-accent-focus);
     cursor: pointer;
+  }
+
+  &:disabled {
+    transition: none  ;
+    opacity: .7;
+
+    &:hover {
+      background-color: var(--color-accent);
+    }
   }
 }
 
